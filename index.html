@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Sổ tay">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Sổ tay</title>
 <style>
 :root{--desk:#e9e4da;--panel:#fff;--line:#ddd8cd;--ink:#23211d;--muted:#8b857a;--accent:#1f6f6a;--soft:#e4f0ee;--paper:#fffdf6;--rule:#cfdde0;--lh:32px;--cover:#1f6f6a;--serif:Cambria,"Noto Serif","Times New Roman",serif}
@@ -62,7 +62,7 @@ button.danger{color:#b23b2a}
 #book{position:relative;margin:0 auto;max-width:640px;background:var(--cover);padding:12px;border-radius:8px 16px 16px 8px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
 #spread{display:flex;perspective:1800px}
 .spread2 #book{max-width:1180px}
-.sheet{position:relative;flex:1;min-width:0;background-color:var(--paper);min-height:max(620px,calc(100vh - 275px));padding:14px 34px 44px 52px;border-radius:4px 10px 10px 4px;box-shadow:2px 0 0 #ece7da,4px 0 0 #fbf8ee;display:flex;flex-direction:column;transform-origin:left center}
+.sheet{position:relative;flex:1;min-width:0;background-color:var(--paper);min-height:max(470px,calc(100vh - 325px));padding:14px 34px 44px 52px;border-radius:4px 10px 10px 4px;box-shadow:2px 0 0 #ece7da,4px 0 0 #fbf8ee;display:flex;flex-direction:column;transform-origin:left center}
 .spread2 .sheet:first-child{border-radius:10px 2px 2px 10px;background-image:linear-gradient(to left,rgba(0,0,0,.13),transparent 46px);transform-origin:right center}
 .spread2 .sheet:nth-child(2){border-radius:2px 10px 10px 2px}
 /* vòng gáy xoắn */
@@ -165,7 +165,7 @@ input[type=color]{width:40px;height:32px;border:0;background:none}
   #status{display:none}
   #desk{padding:8px 6px}
   #book{padding:6px}
-  .sheet{padding:10px 14px 42px 34px;min-height:calc(100vh - 275px)}
+  .sheet{padding:10px 14px 42px 34px;min-height:calc(100vh - 325px)}
   .rings{width:22px}
   #nav{flex-wrap:nowrap;gap:6px;padding-left:6px;padding-right:6px}
   #nav button{padding:6px 8px;font-size:14px;white-space:nowrap}
@@ -179,6 +179,74 @@ input[type=color]{width:40px;height:32px;border:0;background:none}
   #printArea section{break-after:page}
   #printArea section:last-child{break-after:auto}
 }
+
+/* ---------- giao diện mới, hình vẽ sáng tạo ---------- */
+body{background:#f4efe4 radial-gradient(#e3dac6 1.3px,transparent 1.6px);background-size:22px 22px}
+button{border-radius:12px;transition:background .15s,transform .12s}
+button:active:not(:disabled){transform:scale(.95)}
+#top,#bar,#nav{background:#fffdf8}
+#top .ico{display:flex;align-items:center;gap:6px}
+#top .ico img{width:24px;height:24px}
+#tabs{padding-top:2px;gap:4px}
+#tabs button{border:0;border-radius:12px 12px 0 0;padding:7px 18px}
+#tabs button.on{background:var(--soft);box-shadow:inset 0 -3px var(--accent)}
+.grp{padding:0 12px}
+.tools{align-items:stretch}
+.tools button{min-width:40px;border-radius:12px}
+.tools button.big,.tools button.sty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:68px;padding:3px 8px;font-size:12px}
+.tools .big img{width:38px;height:38px;transition:transform .15s}
+.tools .big:hover img{transform:rotate(-7deg) scale(1.1)}
+.tools .sty{border-color:var(--line);background:#fff}
+.sty i{font-style:normal;font-family:var(--serif);font-size:19px;line-height:28px;height:28px}
+.sty.s1 i{font-weight:700;font-size:24px;color:#1f6f6a}
+.sty.s2 i{font-weight:700;color:#d8583a}
+.sty.sq i{font-style:italic;border-left:3px solid #f2b52a;padding-left:6px}
+.sty.sc i{font-family:Consolas,monospace;font-size:16px}
+[data-panel=home] .grp:first-child .tools{align-items:center;flex:1}
+[data-panel=home] .grp:first-child button{font-size:19px;font-family:var(--serif);width:40px;height:40px}
+.hello{flex:1;display:flex;align-items:flex-end;gap:14px;min-width:240px;border-bottom:3px solid #23302f;padding-bottom:2px}
+.hello img{width:170px;margin-bottom:-5px}
+.shelf-head{align-items:flex-end}
+.shelf-head h1{flex:none;margin-bottom:10px}
+.blank{gap:12px}
+.blank img{width:190px;max-width:70%}
+.box{border-radius:18px;background:#fffdf8}
+.box h3{font-family:var(--serif);font-size:20px}
+@media (max-width:760px){
+  .tools .big img{width:32px;height:32px}
+  .tools button.big,.tools button.sty{min-width:62px}
+  .hello img{width:120px}
+  .hello h1{font-size:23px}
+}
+@media print{body{background:#fff}}
+
+/* ---------- bìa vẽ ---------- */
+.cover img{position:absolute;left:-2%;top:-1.5%;width:104%;height:103%;object-fit:fill}
+.cover::before{z-index:1;left:12px;width:3px}
+.cover.art::after{display:none}
+.cover .label{z-index:2;top:11%;left:24px;right:16px;border-radius:10px;border:2px solid #23302f;transform:rotate(-2deg);box-shadow:3px 3px 0 rgba(0,0,0,.18);max-height:38%}
+.cover:not(.art) .label{right:32px}
+#covers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.pick{aspect-ratio:3/4;padding:0;overflow:hidden;border:3px solid #fff;border-radius:6px 12px 12px 6px;box-shadow:0 0 0 1px var(--line)}
+.pick img{width:100%;height:100%;display:block;object-fit:cover}
+.pick.on{box-shadow:0 0 0 4px var(--ink)}
+/* ---------- trang viết vẽ tay ---------- */
+.sheet{padding-top:24px;padding-bottom:104px}
+.sheet:not(.blank)::before{content:"";position:absolute;top:-11px;left:50%;width:124px;height:28px;margin-left:-62px;background:url(art/bang-dinh.svg) center/100% 100% no-repeat;transform:rotate(-2deg);pointer-events:none;z-index:3}
+.sheet:nth-child(2):not(.blank)::before{transform:rotate(2.5deg)}
+.ttl{border-bottom:0;background:url(art/gach-chan.svg) left bottom/100% 11px no-repeat}
+.paper-dark .ttl{background-image:none;border-bottom:2px solid #d98b7c}
+.mascot{position:absolute;right:18px;bottom:14px;width:96px;max-height:80px;object-fit:contain;object-position:right bottom;pointer-events:none;user-select:none}
+.pno{bottom:22px;width:30px;height:30px;line-height:28px;margin:0 auto;border:2px solid currentColor;border-radius:48% 52% 45% 55%;opacity:.7}
+.rings{background:url(art/vong-gay.svg) center top/100% 36px repeat-y;border-radius:0;left:-8px;width:36px}
+.spread2 .rings{left:calc(50% - 20px);width:40px}
+#book{border-radius:12px 22px 22px 12px}
+@media (max-width:760px){
+  #covers{gap:8px}
+  .sheet{padding-bottom:88px}
+  .mascot{width:74px;max-height:64px;right:10px;bottom:10px}
+  .rings{width:28px;left:-8px}
+}
 </style>
 </head>
 <body>
@@ -187,7 +255,7 @@ input[type=color]{width:40px;height:32px;border:0;background:none}
 <div class="view" id="shelfView">
   <div class="wrap">
     <div class="shelf-head">
-      <h1>Kệ sổ của tôi</h1>
+      <div class="hello"><img src="art/ke-so.svg" alt=""><h1>Kệ sổ của tôi</h1></div>
       <button id="expBtn">Xuất JSON</button>
       <button id="impBtn">Nhập JSON</button>
       <input type="file" id="impFile" accept=".json,application/json" hidden>
@@ -202,7 +270,7 @@ input[type=color]{width:40px;height:32px;border:0;background:none}
     <button id="backBtn">‹ Kệ sổ</button>
     <span id="bookName"></span>
     <span id="status"></span>
-    <button id="menuBtn">Mục lục</button>
+    <button id="menuBtn" class="ico"><img src="art/i-muc-luc.svg" alt="">Mục lục</button>
   </div>
   <div id="bar">
     <div id="tabs" role="tablist">
@@ -218,40 +286,40 @@ input[type=color]{width:40px;height:32px;border:0;background:none}
         <button data-c="strikeThrough" title="Gạch ngang"><s>S</s></button>
       </div><span>Phông chữ</span></div>
       <div class="grp"><div class="tools">
-        <button data-c="insertUnorderedList">• Dấu đầu dòng</button>
-        <button data-c="insertOrderedList">1. Đánh số</button>
+        <button class="big" data-c="insertUnorderedList"><img src="art/i-cham.svg" alt="">Dấu chấm</button>
+        <button class="big" data-c="insertOrderedList"><img src="art/i-so.svg" alt="">Đánh số</button>
       </div><span>Đoạn văn</span></div>
       <div class="grp"><div class="tools">
-        <button data-b="P">Thường</button>
-        <button data-b="H1">Tiêu đề 1</button>
-        <button data-b="H2">Tiêu đề 2</button>
-        <button data-b="BLOCKQUOTE">❝ Trích dẫn</button>
-        <button data-b="PRE">Mã</button>
+        <button class="sty" data-b="P"><i>Aa</i>Thường</button>
+        <button class="sty s1" data-b="H1"><i>Aa</i>Tiêu đề 1</button>
+        <button class="sty s2" data-b="H2"><i>Aa</i>Tiêu đề 2</button>
+        <button class="sty sq" data-b="BLOCKQUOTE"><i>Aa</i>Trích dẫn</button>
+        <button class="sty sc" data-b="PRE"><i>{ }</i>Mã</button>
       </div><span>Kiểu</span></div>
     </div>
     <div class="ribbon" data-panel="insert" hidden>
       <div class="grp"><div class="tools">
-        <button id="tblBtn">▦ Bảng</button>
+        <button class="big" id="tblBtn"><img src="art/i-bang.svg" alt="">Bảng</button>
       </div><span>Bảng</span></div>
       <div class="grp"><div class="tools">
-        <button id="imgBtn">🖼 Ảnh</button>
-        <button id="drwBtn">✏️ Vẽ tay</button>
+        <button class="big" id="imgBtn"><img src="art/i-anh.svg" alt="">Ảnh</button>
+        <button class="big" id="drwBtn"><img src="art/i-ve.svg" alt="">Vẽ tay</button>
       </div><span>Hình ảnh</span></div>
       <div class="grp"><div class="tools">
-        <button id="dgBtn">🔀 Sơ đồ</button>
-        <button id="chBtn">📊 Biểu đồ</button>
+        <button class="big" id="dgBtn"><img src="art/i-so-do.svg" alt="">Sơ đồ</button>
+        <button class="big" id="chBtn"><img src="art/i-bieu-do.svg" alt="">Biểu đồ</button>
       </div><span>Minh họa</span></div>
       <div class="grp"><div class="tools">
-        <button data-c="insertHorizontalRule">─ Đường kẻ</button>
+        <button class="big" data-c="insertHorizontalRule"><img src="art/i-duong-ke.svg" alt="">Đường kẻ</button>
       </div><span>Ngăn cách</span></div>
       <input type="file" id="imgIn" accept="image/*" hidden>
     </div>
     <div class="ribbon" data-panel="page" hidden>
       <div class="grp"><div class="tools">
-        <button id="bgBtn">🎨 Nền trang</button>
+        <button class="big" id="bgBtn"><img src="art/i-nen.svg" alt="">Nền trang</button>
       </div><span>Thiết kế</span></div>
       <div class="grp"><div class="tools">
-        <button id="pdfBtn">🖨 In / PDF</button>
+        <button class="big" id="pdfBtn"><img src="art/i-in.svg" alt="">In / PDF</button>
       </div><span>Xuất</span></div>
     </div>
   </div>
@@ -288,6 +356,9 @@ input[type=color]{width:40px;height:32px;border:0;background:none}
 <div class="ov" id="mBook"><div class="box small">
   <h3 id="mBookTitle">Sổ mới</h3>
   <div class="row"><input type="text" id="bName" placeholder="Tên sổ, ví dụ: Nhật ký, Công việc" maxlength="60"></div>
+  <div class="hint" style="margin:0 0 8px">Bìa vẽ</div>
+  <div id="covers"></div>
+  <div class="hint" style="margin:0 0 8px">Hoặc bìa trơn một màu</div>
   <div class="row" id="swatches"></div>
   <div class="row"><label>Giấy
     <select id="bPaper">
@@ -369,6 +440,12 @@ Góp ý -> Làm thử : lặp lại</textarea>
 const $ = s => document.querySelector(s);
 const KEY = 'so-tay-v2', OLD_KEY = 'so-tay-v1';
 const COLORS = ['#1f6f6a', '#d8583a', '#24405c', '#d99a12', '#6b3a5e', '#2b2b2b'];
+// mẫu bìa vẽ: [tên, màu nền]
+const COVERS = { meo: ['Mèo ngủ', '#1f8a82'], cho: ['Chó dài', '#e05544'], ca: ['Cá vàng', '#27456b'], hoa: ['Bông hoa', '#f2b52a'],
+  nui: ['Núi và nắng', '#6b3a5e'], ech: ['Chú ếch', '#4f9d45'], 'vu-tru': ['Vũ trụ', '#2f333a'], dua: ['Thuyền dưa', '#f59fd0'] };
+const coverOf = b => COVERS.hasOwnProperty(b.cover) ? b.cover : '';
+const coverColor = b => coverOf(b) ? COVERS[coverOf(b)][1] : COLORS.includes(b.color) ? b.color : COLORS[0];
+let pickCover = 'meo';
 const wide = window.matchMedia('(min-width:1100px)');
 const spreadEl = $('#spread'), tocEl = $('#toc'), statusEl = $('#status');
 let book = null;          // cuốn đang mở
@@ -393,7 +470,7 @@ function load(){
   if(s && Array.isArray(s.books)) return s;
   const old = read(OLD_KEY);
   if(old && Array.isArray(old.pages) && old.pages.length) return { books: [fromOld(old, 'Sổ đầu tiên')] };
-  return { books: [newBook('Nhật ký', COLORS[0], 'lined')] };
+  return { books: [{ ...newBook('Nhật ký', COLORS[0], 'lined'), cover: 'meo' }] };
 }
 function persist(){
   const data = JSON.stringify(state);
@@ -436,7 +513,11 @@ function renderShelf(){
     d.className = 'bk';
     d.innerHTML = '<button class="cover"><span class="label"></span></button><div class="meta"><span></span><button class="edit">Sửa</button></div>';
     const c = d.querySelector('.cover');
-    c.style.setProperty('--cover', COLORS.includes(b.color) ? b.color : COLORS[0]);
+    c.style.setProperty('--cover', coverColor(b));
+    if(coverOf(b)){
+      c.classList.add('art');
+      c.insertAdjacentHTML('afterbegin', '<img src="art/bia-' + coverOf(b) + '.svg" alt="">');
+    }
     c.onclick = () => openBook(b.id);
     d.querySelector('.label').textContent = b.title;
     d.querySelector('.meta span').textContent = b.pages.length + ' trang';
@@ -454,28 +535,40 @@ function editBook(b){
   $('#mBookTitle').textContent = b ? 'Sửa sổ' : 'Sổ mới';
   $('#bName').value = b ? b.title : '';
   $('#bPaper').value = b ? b.paper : 'lined';
-  pickColor = b ? b.color : COLORS[state.books.length % COLORS.length];
+  pickColor = b ? b.color : COLORS[0];
+  pickCover = b ? coverOf(b) : Object.keys(COVERS)[state.books.length % Object.keys(COVERS).length];
   $('#bDel').hidden = !b;
   renderSwatches();
   openM('#mBook');
   if(!b) $('#bName').focus();
 }
 function renderSwatches(){
+  const box = $('#covers');
+  box.innerHTML = '';
+  Object.entries(COVERS).forEach(([k, [name, color]]) => {
+    const el = document.createElement('button');
+    el.className = 'pick' + (k === pickCover ? ' on' : '');
+    el.style.background = color;
+    el.title = name; el.setAttribute('aria-label', 'Bìa ' + name);
+    el.innerHTML = '<img src="art/bia-' + k + '.svg" alt="">';
+    el.onclick = () => { pickCover = k; renderSwatches(); };
+    box.appendChild(el);
+  });
   const s = $('#swatches');
   s.innerHTML = '';
   COLORS.forEach((c, i) => {
     const el = document.createElement('button');
-    el.className = 'sw' + (c === pickColor ? ' on' : '');
+    el.className = 'sw' + (!pickCover && c === pickColor ? ' on' : '');
     el.style.background = c;
     el.setAttribute('aria-label', 'Màu bìa ' + (i + 1));
-    el.onclick = () => { pickColor = c; renderSwatches(); };
+    el.onclick = () => { pickColor = c; pickCover = ''; renderSwatches(); };
     s.appendChild(el);
   });
 }
 $('#bSave').onclick = () => {
   const title = $('#bName').value.trim() || 'Sổ chưa đặt tên';
-  if(editing) Object.assign(editing, { title, color: pickColor, paper: $('#bPaper').value });
-  else state.books.push(newBook(title, pickColor, $('#bPaper').value));
+  if(editing) Object.assign(editing, { title, color: pickColor, cover: pickCover, paper: $('#bPaper').value });
+  else state.books.push({ ...newBook(title, pickColor, $('#bPaper').value), cover: pickCover });
   closeM(); persist(); renderShelf();
 };
 $('#bDel').onclick = () => {
@@ -490,7 +583,7 @@ function openBook(id){
   book = state.books.find(b => b.id === id); if(!book) return;
   $('#shelfView').hidden = true; $('#bookView').hidden = false;
   $('#bookName').textContent = book.title;
-  $('#book').style.setProperty('--cover', COLORS.includes(book.color) ? book.color : COLORS[0]);
+  $('#book').style.setProperty('--cover', coverColor(book));
   $('#search').value = '';
   renderSpread();
 }
@@ -508,11 +601,12 @@ function makeSheet(i){
   const s = document.createElement('section');
   if(!p){
     s.className = 'sheet blank';
-    s.innerHTML = '<button>+ Viết trang này</button>';
-    s.firstChild.onclick = addPage;
+    s.innerHTML = '<img src="art/trang-trong.svg" alt=""><button class="pri">+ Viết trang này</button>';
+    s.querySelector('button').onclick = addPage;
     return s;
   }
-  s.innerHTML = '<div class="sh-head"><span></span><button>Xóa trang</button></div><input class="ttl" placeholder="Tiêu đề"><div class="body" contenteditable="true" spellcheck="true"></div><div class="pno"></div>';
+  s.innerHTML = '<div class="sh-head"><span></span><button>Xóa trang</button></div><input class="ttl" placeholder="Tiêu đề"><div class="body" contenteditable="true" spellcheck="true"></div><div class="pno"></div><img class="mascot" alt="">';
+  s.querySelector('.mascot').src = 'art/goc-' + (coverOf(book) || 'tron') + '.svg';
   s.querySelector('.sh-head span').textContent = fmtDate(p.created);
   s.querySelector('.sh-head button').onclick = () => deletePage(p);
   s.querySelector('.pno').textContent = i + 1;
@@ -908,9 +1002,10 @@ const paperOf = p => PAPERS.hasOwnProperty(p.paper) ? p.paper : PAPERS.hasOwnPro
 const tintOf = p => TINTS.hasOwnProperty(p.tint) ? p.tint : TINTS.hasOwnProperty(book.tint) ? book.tint : 'cream';
 function applyPaper(sheet, p){
   const [, paper, ink, rule, muted] = TINTS[tintOf(p)];
-  sheet.className = sheet.className.replace(/\s*paper-\w+/, '') || 'sheet';
+  sheet.className = sheet.className.replace(/\s*paper-\w+/g, '') || 'sheet';
   if(!sheet.classList.contains('sheet')) sheet.classList.add('sheet');
   sheet.classList.add('paper-' + paperOf(p));
+  sheet.classList.toggle('paper-dark', tintOf(p) === 'dark');
   Object.entries({ paper, ink, rule, muted }).forEach(([k, v]) => sheet.style.setProperty('--' + k, v));
   sheet.style.color = ink;
 }
@@ -1162,7 +1257,7 @@ $('#impFile').onchange = async e => {
       const pages = b.pages.map(p => ({ ...newPage(), ...p, title: String(p.title || ''), html: clean(p.html) }));
       const have = state.books.find(x => x.id === b.id);
       if(!have){
-        state.books.push({ ...newBook(String(b.title || 'Sổ đã nhập'), b.color, b.paper, pages), tint: b.tint, id: b.id || 'b' + uid() });
+        state.books.push({ ...newBook(String(b.title || 'Sổ đã nhập'), b.color, b.paper, pages), tint: b.tint, cover: b.cover, id: b.id || 'b' + uid() });
         added += pages.length;
       } else {
         const ids = new Set(have.pages.map(p => p.id));
