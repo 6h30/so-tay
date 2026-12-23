@@ -46,15 +46,23 @@ button.danger{color:#b23b2a}
 /* ---------- Trong một cuốn sổ ---------- */
 #top{display:flex;gap:8px;align-items:center;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--panel);border-bottom:1px solid var(--line)}
 #bookName{font-family:var(--serif);font-size:18px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bar{display:flex;gap:4px;align-items:center;padding:6px 14px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
-#bar button{flex:0 0 auto;min-width:36px}
-#bar .sep{flex:0 0 1px;height:22px;background:var(--line);margin:0 4px}
+#bar{background:var(--panel);border-bottom:1px solid var(--line)}
+#tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line)}
+#tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:6px 14px;font-size:14px}
+#tabs button.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:600}
+.ribbon{display:flex;align-items:stretch;overflow-x:auto;padding:5px 6px 3px}
+.grp{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:2px;padding:0 10px;border-right:1px solid var(--line);flex:0 0 auto}
+.grp:last-of-type{border-right:0}
+.grp>span{font-size:11px;color:var(--muted)}
+.tools{display:flex;gap:2px}
+.tools button{flex:0 0 auto;min-width:36px;border-color:transparent;background:none;font-size:14px;white-space:nowrap}
+.tools button:hover{background:var(--soft)}
 #status{color:var(--muted);font-size:12px;white-space:nowrap}
 #desk{flex:1;overflow:auto;padding:20px 16px 24px}
 #book{position:relative;margin:0 auto;max-width:640px;background:var(--cover);padding:12px;border-radius:8px 16px 16px 8px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
 #spread{display:flex;perspective:1800px}
 .spread2 #book{max-width:1180px}
-.sheet{position:relative;flex:1;min-width:0;background-color:var(--paper);min-height:max(620px,calc(100vh - 230px));padding:14px 34px 44px 52px;border-radius:4px 10px 10px 4px;box-shadow:2px 0 0 #ece7da,4px 0 0 #fbf8ee;display:flex;flex-direction:column;transform-origin:left center}
+.sheet{position:relative;flex:1;min-width:0;background-color:var(--paper);min-height:max(620px,calc(100vh - 275px));padding:14px 34px 44px 52px;border-radius:4px 10px 10px 4px;box-shadow:2px 0 0 #ece7da,4px 0 0 #fbf8ee;display:flex;flex-direction:column;transform-origin:left center}
 .spread2 .sheet:first-child{border-radius:10px 2px 2px 10px;background-image:linear-gradient(to left,rgba(0,0,0,.13),transparent 46px);transform-origin:right center}
 .spread2 .sheet:nth-child(2){border-radius:2px 10px 10px 2px}
 /* vòng gáy xoắn */
@@ -67,6 +75,9 @@ button.danger{color:#b23b2a}
 .paper-lined .body{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
 .paper-grid .body{background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:32px 32px}
 .paper-dot .body{background-image:radial-gradient(#a9b4b6 1.2px,transparent 1.6px);background-size:32px 32px}
+.paper-mm .body{background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:8px 8px}
+.paper-cornell .body{padding-left:72px;background-image:linear-gradient(90deg,transparent 60px,#d98b7c 60px 62px,transparent 62px),repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+.paper-music .body{background-image:repeating-linear-gradient(to bottom,transparent 0 16px,var(--rule) 16px 17px,transparent 17px 24px,var(--rule) 24px 25px,transparent 25px 32px,var(--rule) 32px 33px,transparent 33px 40px,var(--rule) 40px 41px,transparent 41px 48px,var(--rule) 48px 49px,transparent 49px 96px)}
 .body:empty::before{content:"Bắt đầu viết…";color:var(--muted);font-style:italic}
 .body p,.body div,.body ul,.body ol,.body pre,.body blockquote{margin:0}
 .body h1{font-size:26px;line-height:calc(var(--lh)*2);margin:0}
@@ -74,14 +85,15 @@ button.danger{color:#b23b2a}
 .body img{max-width:100%;height:auto;border-radius:4px;display:block;margin:8px 0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .body table{border-collapse:collapse;width:100%;margin:8px 0;background:var(--paper)}
 .body td,.body th{border:1px solid #b9b4a8;padding:0 8px;min-width:50px;vertical-align:top}
-.body th{background:#f1ede1;text-align:left}
-.body blockquote{padding-left:14px;border-left:3px solid var(--accent);color:#4c483f}
-.body pre{font-family:Consolas,monospace;font-size:14px;white-space:pre-wrap;background:#f2eee2;padding:0 10px}
+.body th{background:rgba(128,120,90,.14);text-align:left}
+.body blockquote{padding-left:14px;border-left:3px solid var(--accent);opacity:.85}
+.body pre{font-family:Consolas,monospace;font-size:14px;white-space:pre-wrap;background:rgba(128,120,90,.12);padding:0 10px}
 .body ul,.body ol{padding-left:26px}
 .body hr{border:0;border-top:2px solid #b9b4a8;margin:15px 0}
 .pno{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--serif);font-size:13px;color:var(--muted)}
 .blank{align-items:center;justify-content:center;color:var(--muted)}
-.diagram{margin:8px 0;padding:8px;text-align:center;background:var(--paper);border:1px dashed var(--line);border-radius:8px}
+.diagram{margin:8px 0;padding:8px;text-align:center;background:#fff;color:#23211d;border:1px dashed var(--line);border-radius:8px}
+.diagram.chart{cursor:pointer}
 .diagram svg{max-width:100%;height:auto}
 .flip-next{animation:flipNext .35s ease-out}
 .flip-prev{animation:flipPrev .35s ease-out}
@@ -126,6 +138,17 @@ input[type=color]{width:40px;height:32px;border:0;background:none}
 .box .end .left{margin-right:auto}
 #toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;z-index:40;max-width:90vw}
 #printArea{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-bottom:14px}
+.tile{padding:6px;font-size:13px}
+.tile.on,.chip.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.tile .body{display:block;height:62px;min-height:0;padding:0;margin-bottom:6px;border:1px solid var(--line);border-radius:4px;background-color:var(--paper)}
+.tile .body::before{content:none}
+.tile.paper-cornell .body{background-position:-40px 0,0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#cTitle{width:100%;margin-bottom:8px}
+#cData{width:100%;height:130px;padding:10px;border:1px solid var(--line);border-radius:8px;font-family:Consolas,monospace;font-size:14px}
+#cPrev{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px;overflow:auto;text-align:center;background:#fff}
+#cPrev svg{max-width:100%;height:auto}
 .body img{cursor:pointer}
 .body img.picked{outline:3px solid var(--accent);outline-offset:2px}
 #imgBar{position:fixed;z-index:12;display:flex;gap:4px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.22);max-width:calc(100vw - 16px);overflow-x:auto}
@@ -142,7 +165,7 @@ input[type=color]{width:40px;height:32px;border:0;background:none}
   #status{display:none}
   #desk{padding:8px 6px}
   #book{padding:6px}
-  .sheet{padding:10px 14px 42px 34px;min-height:calc(100vh - 230px)}
+  .sheet{padding:10px 14px 42px 34px;min-height:calc(100vh - 275px)}
   .rings{width:22px}
   #nav{flex-wrap:nowrap;gap:6px;padding-left:6px;padding-right:6px}
   #nav button{padding:6px 8px;font-size:14px;white-space:nowrap}
@@ -180,29 +203,57 @@ input[type=color]{width:40px;height:32px;border:0;background:none}
     <span id="bookName"></span>
     <span id="status"></span>
     <button id="menuBtn">Mục lục</button>
-    <button id="pdfBtn">In / PDF</button>
   </div>
   <div id="bar">
-    <button data-c="bold"><b>B</b></button>
-    <button data-c="italic"><i>I</i></button>
-    <button data-c="underline"><u>U</u></button>
-    <button data-c="strikeThrough"><s>S</s></button>
-    <span class="sep"></span>
-    <button data-b="H1">H1</button>
-    <button data-b="H2">H2</button>
-    <button data-b="P">Thường</button>
-    <button data-b="BLOCKQUOTE">❝</button>
-    <button data-b="PRE">Mã</button>
-    <span class="sep"></span>
-    <button data-c="insertUnorderedList">• Danh sách</button>
-    <button data-c="insertOrderedList">1. Danh sách</button>
-    <button data-c="insertHorizontalRule">─ Kẻ</button>
-    <span class="sep"></span>
-    <button id="tblBtn">Bảng</button>
-    <button id="imgBtn">Ảnh</button>
-    <button id="drwBtn">Vẽ</button>
-    <button id="dgBtn">Sơ đồ</button>
-    <input type="file" id="imgIn" accept="image/*" hidden>
+    <div id="tabs" role="tablist">
+      <button data-tab="home" class="on">Trang chủ</button>
+      <button data-tab="insert">Chèn</button>
+      <button data-tab="page">Trang giấy</button>
+    </div>
+    <div class="ribbon" data-panel="home">
+      <div class="grp"><div class="tools">
+        <button data-c="bold" title="Đậm (Ctrl+B)"><b>B</b></button>
+        <button data-c="italic" title="Nghiêng (Ctrl+I)"><i>I</i></button>
+        <button data-c="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+        <button data-c="strikeThrough" title="Gạch ngang"><s>S</s></button>
+      </div><span>Phông chữ</span></div>
+      <div class="grp"><div class="tools">
+        <button data-c="insertUnorderedList">• Dấu đầu dòng</button>
+        <button data-c="insertOrderedList">1. Đánh số</button>
+      </div><span>Đoạn văn</span></div>
+      <div class="grp"><div class="tools">
+        <button data-b="P">Thường</button>
+        <button data-b="H1">Tiêu đề 1</button>
+        <button data-b="H2">Tiêu đề 2</button>
+        <button data-b="BLOCKQUOTE">❝ Trích dẫn</button>
+        <button data-b="PRE">Mã</button>
+      </div><span>Kiểu</span></div>
+    </div>
+    <div class="ribbon" data-panel="insert" hidden>
+      <div class="grp"><div class="tools">
+        <button id="tblBtn">▦ Bảng</button>
+      </div><span>Bảng</span></div>
+      <div class="grp"><div class="tools">
+        <button id="imgBtn">🖼 Ảnh</button>
+        <button id="drwBtn">✏️ Vẽ tay</button>
+      </div><span>Hình ảnh</span></div>
+      <div class="grp"><div class="tools">
+        <button id="dgBtn">🔀 Sơ đồ</button>
+        <button id="chBtn">📊 Biểu đồ</button>
+      </div><span>Minh họa</span></div>
+      <div class="grp"><div class="tools">
+        <button data-c="insertHorizontalRule">─ Đường kẻ</button>
+      </div><span>Ngăn cách</span></div>
+      <input type="file" id="imgIn" accept="image/*" hidden>
+    </div>
+    <div class="ribbon" data-panel="page" hidden>
+      <div class="grp"><div class="tools">
+        <button id="bgBtn">🎨 Nền trang</button>
+      </div><span>Thiết kế</span></div>
+      <div class="grp"><div class="tools">
+        <button id="pdfBtn">🖨 In / PDF</button>
+      </div><span>Xuất</span></div>
+    </div>
   </div>
   <div id="desk"><div id="book"><div id="spread"></div><div class="rings"></div></div></div>
   <div id="nav">
@@ -243,9 +294,36 @@ input[type=color]{width:40px;height:32px;border:0;background:none}
       <option value="lined">Kẻ ngang</option>
       <option value="grid">Ô vuông</option>
       <option value="dot">Chấm</option>
+      <option value="mm">Ô li nhỏ</option>
+      <option value="cornell">Cornell</option>
+      <option value="music">Khuông nhạc</option>
       <option value="plain">Trơn</option>
     </select></label></div>
   <div class="end"><button id="bDel" class="danger left">Xóa sổ</button><button data-close>Hủy</button><button id="bSave" class="pri">Lưu</button></div>
+</div></div>
+
+<!-- Hộp nền trang -->
+<div class="ov" id="mBg"><div class="box" style="width:min(560px,94vw)">
+  <h3>Nền trang viết</h3>
+  <div class="tiles" id="bgPatterns"></div>
+  <div class="hint" style="margin:0 0 8px">Màu giấy</div>
+  <div class="row" id="bgTints"></div>
+  <div class="row"><label><input type="checkbox" id="bgAll"> Áp dụng cho cả cuốn sổ</label></div>
+  <div class="end"><button data-close class="pri">Xong</button></div>
+</div></div>
+
+<!-- Hộp biểu đồ -->
+<div class="ov" id="mChart"><div class="box" style="width:min(640px,94vw)">
+  <h3>Biểu đồ</h3>
+  <div class="chips" id="cTypes"></div>
+  <input type="text" id="cTitle" placeholder="Tên biểu đồ (không bắt buộc)" maxlength="80">
+  <textarea id="cData" spellcheck="false">Tháng 1: 12
+Tháng 2: 18
+Tháng 3: 9
+Tháng 4: 24</textarea>
+  <div class="hint">Mỗi dòng là "Tên: số". Số lẻ viết 12,5.</div>
+  <div id="cPrev"></div>
+  <div class="end"><button id="cDel" class="danger left">Xóa biểu đồ</button><button data-close>Hủy</button><button id="cIns" class="pri">Chèn vào trang</button></div>
 </div></div>
 
 <!-- Hộp vẽ tay -->
@@ -434,12 +512,12 @@ function makeSheet(i){
     s.firstChild.onclick = addPage;
     return s;
   }
-  s.className = 'sheet paper-' + (['lined','grid','dot','plain'].includes(book.paper) ? book.paper : 'lined');
   s.innerHTML = '<div class="sh-head"><span></span><button>Xóa trang</button></div><input class="ttl" placeholder="Tiêu đề"><div class="body" contenteditable="true" spellcheck="true"></div><div class="pno"></div>';
   s.querySelector('.sh-head span').textContent = fmtDate(p.created);
   s.querySelector('.sh-head button').onclick = () => deletePage(p);
   s.querySelector('.pno').textContent = i + 1;
   const t = s.querySelector('.ttl'), body = s.querySelector('.body');
+  body._page = p; applyPaper(s, p);
   t.value = p.title;
   body.innerHTML = p.html;
   t.oninput = () => { p.title = t.value; p.updated = Date.now(); queueSave(); };
@@ -547,6 +625,11 @@ const insertHTML = html => run('insertHTML', html);
 document.querySelectorAll('#bar button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
 document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => run(b.dataset.c, ''));
 document.querySelectorAll('[data-b]').forEach(b => b.onclick = () => run('formatBlock', b.dataset.b));
+
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(t => t.classList.toggle('on', t === b));
+  document.querySelectorAll('.ribbon').forEach(r => r.hidden = r.dataset.panel !== b.dataset.tab);
+});
 
 /* ---------- hộp thoại ---------- */
 function closeM(){ document.querySelectorAll('.ov').forEach(o => o.classList.remove('show')); }
@@ -809,6 +892,255 @@ $('#dgIns').onclick = () => {
   closeM(); insertHTML('<div class="diagram" contenteditable="false">' + s + '</div><p><br></p>');
 };
 
+/* ---------- nền trang ---------- */
+const PAPERS = { lined: 'Kẻ ngang', grid: 'Ô vuông', mm: 'Ô li nhỏ', dot: 'Chấm', cornell: 'Cornell', music: 'Khuông nhạc', plain: 'Trơn' };
+// [tên, giấy, chữ, đường kẻ, chữ phụ]
+const TINTS = {
+  cream: ['Kem', '#fffdf6', '#23211d', '#cfdde0', '#8b857a'],
+  white: ['Trắng', '#ffffff', '#1d1d1f', '#d6dbe0', '#86868b'],
+  kraft: ['Giấy nâu', '#ead9b7', '#33261a', '#c5ac7e', '#7d6a4b'],
+  mint: ['Bạc hà', '#e8f5ec', '#1d3328', '#bcdcc8', '#638171'],
+  pink: ['Hồng phấn', '#fdeef0', '#3a2128', '#ecc5cc', '#96707a'],
+  blue: ['Xanh trời', '#e9f2fc', '#17283d', '#bcd4ee', '#607693'],
+  dark: ['Đen', '#26292e', '#ece9e2', '#454b54', '#9a978f']
+};
+const paperOf = p => PAPERS.hasOwnProperty(p.paper) ? p.paper : PAPERS.hasOwnProperty(book.paper) ? book.paper : 'lined';
+const tintOf = p => TINTS.hasOwnProperty(p.tint) ? p.tint : TINTS.hasOwnProperty(book.tint) ? book.tint : 'cream';
+function applyPaper(sheet, p){
+  const [, paper, ink, rule, muted] = TINTS[tintOf(p)];
+  sheet.className = sheet.className.replace(/\s*paper-\w+/, '') || 'sheet';
+  if(!sheet.classList.contains('sheet')) sheet.classList.add('sheet');
+  sheet.classList.add('paper-' + paperOf(p));
+  Object.entries({ paper, ink, rule, muted }).forEach(([k, v]) => sheet.style.setProperty('--' + k, v));
+  sheet.style.color = ink;
+}
+let bgPage = null;
+function renderBg(){
+  const pats = $('#bgPatterns'), tints = $('#bgTints');
+  pats.innerHTML = ''; tints.innerHTML = '';
+  const [, paper, , rule] = TINTS[tintOf(bgPage)];
+  Object.entries(PAPERS).forEach(([k, name]) => {
+    const b = document.createElement('button');
+    b.className = 'tile paper-' + k + (paperOf(bgPage) === k ? ' on' : '');
+    b.innerHTML = '<span class="body"></span>' + name;
+    b.style.setProperty('--paper', paper); b.style.setProperty('--rule', rule);
+    b.onclick = () => setBg('paper', k);
+    pats.appendChild(b);
+  });
+  Object.entries(TINTS).forEach(([k, t]) => {
+    const b = document.createElement('button');
+    b.className = 'sw' + (tintOf(bgPage) === k ? ' on' : '');
+    b.style.background = t[1];
+    b.title = t[0]; b.setAttribute('aria-label', t[0]);
+    b.onclick = () => setBg('tint', k);
+    tints.appendChild(b);
+  });
+}
+function spreadToBook(){
+  const paper = paperOf(bgPage), tint = tintOf(bgPage);
+  book.paper = paper; book.tint = tint;
+  book.pages.forEach(p => { delete p.paper; delete p.tint; });
+}
+function setBg(key, val){
+  bgPage[key] = val;
+  bgPage.updated = Date.now();
+  if($('#bgAll').checked) spreadToBook();
+  spreadEl.querySelectorAll('.body').forEach(body => applyPaper(body.closest('.sheet'), body._page));
+  renderBg(); queueSave();
+}
+$('#bgBtn').onclick = () => {
+  if(!activeBody) return;
+  bgPage = activeBody._page;
+  $('#bgAll').checked = false;
+  renderBg(); openM('#mBg');
+};
+$('#bgAll').onchange = e => {
+  if(!e.target.checked) return;
+  spreadToBook();
+  spreadEl.querySelectorAll('.body').forEach(body => applyPaper(body.closest('.sheet'), body._page));
+  queueSave();
+};
+
+/* ---------- biểu đồ ---------- */
+const CHARTS = { bar: 'Cột', hbar: 'Cột ngang', line: 'Đường', area: 'Miền', pie: 'Tròn', donut: 'Vành khuyên', radar: 'Mạng nhện' };
+const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+let chartType = 'bar', chartEl = null;
+function toNumber(t){
+  t = t.replace(/\s/g, '');
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, '');
+  return Number(t.replace(',', '.'));
+}
+function parseData(src){
+  return src.split('\n').map(line => {
+    const m = line.trim().match(/^(.*?)(?:\s*[:=\t]\s*|\s+)(-?[\d.,]+)\s*%?$/);
+    if(!m) return null;
+    const value = toNumber(m[2]);
+    return Number.isFinite(value) ? { name: m[1].trim() || '—', value } : null;
+  }).filter(Boolean).slice(0, 30);
+}
+const num = v => v.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+const cut = (t, n) => esc(t.length > n ? t.slice(0, n - 1) + '…' : t);
+const txt = (x, y, t, anchor, extra) => `<text x="${x}" y="${y}" text-anchor="${anchor || 'middle'}" ${extra || 'font-size="12" fill="#666"'}>${t}</text>`;
+const tip = d => `<title>${esc(d.name)}: ${num(d.value)}</title>`;
+function ticks(min, max){
+  const raw = (max - min) / 4 || 1, pow = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].find(k => k * pow >= raw) * pow;
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step || step;
+  const out = [];
+  for(let v = lo; v <= hi + step / 2; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function wrapSvg(w, h, title, inner){
+  const top = title ? 30 : 0;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h + top}" viewBox="0 0 ${w} ${h + top}" font-family="Segoe UI, sans-serif">`
+    + (title ? txt(w / 2, 20, cut(title, 60), 'middle', 'font-size="15" font-weight="600" fill="#191919"') : '')
+    + `<g transform="translate(0,${top})">${inner}</g></svg>`;
+}
+// Cột, đường, miền: chung một trục
+function axisChart(type, data){
+  const w = 560, l = 56, r = 16, t = 20, tilt = data.length > 6, b = tilt ? 76 : 34, h = 270 + b;
+  const tk = ticks(Math.min(0, ...data.map(d => d.value)), Math.max(0, ...data.map(d => d.value)));
+  const lo = tk[0], hi = tk[tk.length - 1], ph = h - t - b, slot = (w - l - r) / data.length;
+  const y = v => t + ph * (1 - (v - lo) / (hi - lo));
+  const x = i => l + slot * (i + .5);
+  const label = data.length <= 12;
+  let s = '';
+  tk.forEach(v => s += `<line x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? '#999' : '#e6e6e6'}"/>` + txt(l - 8, y(v) + 4, num(v), 'end'));
+  data.forEach((d, i) => {
+    s += tilt ? `<g transform="translate(${x(i)},${h - b + 14}) rotate(-40)">${txt(0, 0, cut(d.name, 13), 'end')}</g>`
+      : txt(x(i), h - b + 20, cut(d.name, Math.floor(slot / 7)));
+  });
+  if(type === 'bar'){
+    const bw = Math.min(48, slot * .68), zero = y(0);
+    data.forEach((d, i) => {
+      const end = y(d.value), k = Math.min(4, bw / 2, Math.abs(zero - end)), dir = d.value >= 0 ? 1 : -1, x0 = x(i) - bw / 2;
+      s += `<path fill="${SERIES[0]}" d="M${x0},${zero} V${end + k * dir} Q${x0},${end} ${x0 + k},${end} H${x0 + bw - k} Q${x0 + bw},${end} ${x0 + bw},${end + k * dir} V${zero} Z">${tip(d)}</path>`;
+    });
+  } else {
+    const pts = data.map((d, i) => `${x(i)},${y(d.value)}`).join(' ');
+    if(type === 'area') s += `<polygon fill="${SERIES[0]}" fill-opacity=".18" points="${x(0)},${y(0)} ${pts} ${x(data.length - 1)},${y(0)}"/>`;
+    s += `<polyline fill="none" stroke="${SERIES[0]}" stroke-width="2" stroke-linejoin="round" points="${pts}"/>`;
+    data.forEach((d, i) => s += `<circle cx="${x(i)}" cy="${y(d.value)}" r="4.5" fill="${SERIES[0]}" stroke="#fff" stroke-width="2">${tip(d)}</circle>`);
+  }
+  if(label) data.forEach((d, i) => s += txt(x(i), d.value >= 0 ? y(d.value) - 8 : y(d.value) + 16, num(d.value), 'middle', 'font-size="12" fill="#191919"'));
+  return { w, h, s };
+}
+function barsAcross(data){
+  const w = 560, l = 130, r = 60, row = 30, h = data.length * row + 10;
+  const lo = Math.min(0, ...data.map(d => d.value)), hi = Math.max(0, ...data.map(d => d.value));
+  const room = lo < 0 ? 40 : 0;
+  const x = v => l + room + (w - l - r - room) * (v - lo) / (hi - lo || 1);
+  let s = `<line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${h}" stroke="#999"/>`;
+  data.forEach((d, i) => {
+    const y = i * row + 8, end = x(d.value), len = Math.abs(end - x(0)), k = Math.min(4, len), dir = d.value >= 0 ? 1 : -1;
+    s += txt(l - 10, y + 14, cut(d.name, 17), 'end')
+      + `<path fill="${SERIES[0]}" d="M${x(0)},${y} H${end - k * dir} Q${end},${y} ${end},${y + k} V${y + 20 - k} Q${end},${y + 20} ${end - k * dir},${y + 20} H${x(0)} Z">${tip(d)}</path>`
+      + txt(end + 6 * dir, y + 14, num(d.value), dir > 0 ? 'start' : 'end', 'font-size="12" fill="#191919"');
+  });
+  return { w, h, s };
+}
+function pieChart(data, hole){
+  let items = data.filter(d => d.value > 0);
+  if(!items.length) return null;
+  if(items.length > 8){
+    items = items.slice().sort((a, b) => b.value - a.value);
+    items = items.slice(0, 7).concat({ name: 'Khác', value: items.slice(7).reduce((n, d) => n + d.value, 0) });
+  }
+  const w = 560, h = 260, cx = 140, cy = 130, R = 118, r = hole ? 66 : 0;
+  const total = items.reduce((n, d) => n + d.value, 0);
+  const at = (a, rad) => `${cx + rad * Math.sin(a)},${cy - rad * Math.cos(a)}`;
+  let a = 0, s = '';
+  items.forEach((d, i) => {
+    const part = d.value / total, end = a + part * Math.PI * 2 - (part === 1 ? .0001 : 0), big = end - a > Math.PI ? 1 : 0;
+    const path = hole ? `M${at(a, R)} A${R},${R} 0 ${big} 1 ${at(end, R)} L${at(end, r)} A${r},${r} 0 ${big} 0 ${at(a, r)} Z`
+      : `M${cx},${cy} L${at(a, R)} A${R},${R} 0 ${big} 1 ${at(end, R)} Z`;
+    s += `<path d="${path}" fill="${SERIES[i]}" stroke="#fff" stroke-width="2">${tip(d)}</path>`;
+    const y = cy - items.length * 13 + i * 26 + 8;
+    s += `<rect x="290" y="${y}" width="12" height="12" rx="3" fill="${SERIES[i]}"/>`
+      + txt(310, y + 11, `${cut(d.name, 18)} · ${num(d.value)} (${num(Math.round(part * 1000) / 10)}%)`, 'start', 'font-size="13" fill="#191919"');
+    a = end;
+  });
+  if(hole) s += txt(cx, cy + 2, num(total), 'middle', 'font-size="22" font-weight="700" fill="#191919"') + txt(cx, cy + 20, 'tổng');
+  return { w, h, s };
+}
+function radarChart(data){
+  if(data.length < 3 || data.length > 12 || data.some(d => d.value < 0)) return null;
+  const w = 560, h = 320, cx = 280, cy = 162, R = 118;
+  const tk = ticks(0, Math.max(...data.map(d => d.value))), hi = tk[tk.length - 1];
+  const at = (i, rad) => { const a = i / data.length * Math.PI * 2; return [cx + rad * Math.sin(a), cy - rad * Math.cos(a)]; };
+  const ring = rad => data.map((d, i) => at(i, typeof rad === 'function' ? rad(d) : rad).join(',')).join(' ');
+  let s = '';
+  tk.slice(1).forEach(v => s += `<polygon fill="none" stroke="#e2e2e2" points="${ring(R * v / hi)}"/>`);
+  data.forEach((d, i) => {
+    const [x, y] = at(i, R), [lx, ly] = at(i, R + 14);
+    const anchor = Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end';
+    s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e2e2e2"/>` + txt(lx, ly + 4, `${cut(d.name, 16)} (${num(d.value)})`, anchor);
+  });
+  s += `<polygon fill="${SERIES[0]}" fill-opacity=".2" stroke="${SERIES[0]}" stroke-width="2" points="${ring(d => R * d.value / hi)}"/>`;
+  data.forEach((d, i) => { const [x, y] = at(i, R * d.value / hi); s += `<circle cx="${x}" cy="${y}" r="4.5" fill="${SERIES[0]}" stroke="#fff" stroke-width="2">${tip(d)}</circle>`; });
+  return { w, h, s };
+}
+// Trả về { svg } hoặc { error }
+function buildChart(type, title, src){
+  const data = parseData(src);
+  if(!data.length) return { error: 'Chưa có dòng nào dạng "Tên: số".' };
+  const out = type === 'hbar' ? barsAcross(data)
+    : type === 'pie' || type === 'donut' ? pieChart(data, type === 'donut')
+    : type === 'radar' ? radarChart(data)
+    : axisChart(type, data);
+  if(!out) return { error: type === 'radar' ? 'Mạng nhện cần 3–12 dòng, số không âm.' : 'Biểu đồ tròn cần ít nhất một số lớn hơn 0.' };
+  return { svg: wrapSvg(out.w, out.h, title.trim(), out.s) };
+}
+function renderChart(){
+  const box = $('#cTypes');
+  box.innerHTML = '';
+  Object.entries(CHARTS).forEach(([k, name]) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (k === chartType ? ' on' : '');
+    b.textContent = name;
+    b.onclick = () => { chartType = k; renderChart(); };
+    box.appendChild(b);
+  });
+  const c = buildChart(chartType, $('#cTitle').value, $('#cData').value);
+  $('#cPrev').innerHTML = c.svg || '<span class="hint">' + c.error + '</span>';
+}
+function openChart(el){
+  chartEl = el;
+  if(el){
+    try{
+      const d = JSON.parse(decodeURIComponent(el.dataset.chart));
+      chartType = CHARTS.hasOwnProperty(d.type) ? d.type : 'bar';
+      $('#cTitle').value = d.title; $('#cData').value = d.data;
+    }catch(e){}
+  }
+  $('#cIns').textContent = el ? 'Cập nhật' : 'Chèn vào trang';
+  $('#cDel').hidden = !el;
+  renderChart(); openM('#mChart');
+}
+$('#chBtn').onclick = () => openChart(null);
+$('#cTitle').oninput = $('#cData').oninput = renderChart;
+spreadEl.addEventListener('click', e => {
+  const el = e.target.closest('.diagram.chart');
+  if(el) openChart(el);
+});
+$('#cIns').onclick = () => {
+  const title = $('#cTitle').value, data = $('#cData').value;
+  const c = buildChart(chartType, title, data);
+  if(c.error){ toast(c.error); return; }
+  const meta = encodeURIComponent(JSON.stringify({ type: chartType, title, data }));
+  closeM();
+  if(chartEl && chartEl.isConnected){
+    chartEl.dataset.chart = meta; chartEl.innerHTML = c.svg;
+    chartEl.closest('.body').dispatchEvent(new Event('input'));
+  } else insertHTML('<div class="diagram chart" contenteditable="false" data-chart="' + meta + '">' + c.svg + '</div><p><br></p>');
+};
+$('#cDel').onclick = () => {
+  if(!chartEl || !chartEl.isConnected) return;
+  const body = chartEl.closest('.body');
+  chartEl.remove(); closeM();
+  body.dispatchEvent(new Event('input'));
+};
+
 /* ---------- xuất, nhập, in ---------- */
 $('#expBtn').onclick = () => {
   const blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
@@ -830,7 +1162,7 @@ $('#impFile').onchange = async e => {
       const pages = b.pages.map(p => ({ ...newPage(), ...p, title: String(p.title || ''), html: clean(p.html) }));
       const have = state.books.find(x => x.id === b.id);
       if(!have){
-        state.books.push({ ...newBook(String(b.title || 'Sổ đã nhập'), b.color, b.paper, pages), id: b.id || 'b' + uid() });
+        state.books.push({ ...newBook(String(b.title || 'Sổ đã nhập'), b.color, b.paper, pages), tint: b.tint, id: b.id || 'b' + uid() });
         added += pages.length;
       } else {
         const ids = new Set(have.pages.map(p => p.id));
