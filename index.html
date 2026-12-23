@@ -442,7 +442,8 @@ const KEY = 'so-tay-v2', OLD_KEY = 'so-tay-v1';
 const COLORS = ['#1f6f6a', '#d8583a', '#24405c', '#d99a12', '#6b3a5e', '#2b2b2b'];
 // mẫu bìa vẽ: [tên, màu nền]
 const COVERS = { meo: ['Mèo ngủ', '#1f8a82'], cho: ['Chó dài', '#e05544'], ca: ['Cá vàng', '#27456b'], hoa: ['Bông hoa', '#f2b52a'],
-  nui: ['Núi và nắng', '#6b3a5e'], ech: ['Chú ếch', '#4f9d45'], 'vu-tru': ['Vũ trụ', '#2f333a'], dua: ['Thuyền dưa', '#f59fd0'] };
+  nui: ['Núi và nắng', '#6b3a5e'], ech: ['Chú ếch', '#4f9d45'], 'vu-tru': ['Vũ trụ', '#2f333a'], dua: ['Thuyền dưa', '#f59fd0'],
+  'tho': ['Thỏ cà rốt', '#8a68c9'], 'cu': ['Cú đêm', '#27456b'], 'gau': ['Gấu mật ong', '#e8743b'], 'ca-voi': ['Cá voi', '#1f8a82'], 'xuong-rong': ['Xương rồng', '#f49ac1'], 'nam': ['Cây nấm', '#e0a96d'], 'bach-tuoc': ['Bạch tuộc', '#f2b52a'], 'canh-cut': ['Cánh cụt', '#27456b'] };
 const coverOf = b => COVERS.hasOwnProperty(b.cover) ? b.cover : '';
 const coverColor = b => coverOf(b) ? COVERS[coverOf(b)][1] : COLORS.includes(b.color) ? b.color : COLORS[0];
 let pickCover = 'meo';
