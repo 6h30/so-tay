@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f6f6a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sổ tay">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Sổ tay</title>
+<style>
+:root{--bg:#f4f3ef;--panel:#fff;--line:#e3e1db;--ink:#1f1f1f;--muted:#8a8a8a;--accent:#2f6f6a;--soft:#e6f0ee}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;overflow:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;color:var(--ink)}
+button:hover{background:#f0efeb}
+button.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.pri:hover{background:#285f5b}
+#side{width:270px;min-width:270px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column}
+#side .top{padding:12px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+#side .top h1{font-size:16px;margin:0;flex:1}
+#search{margin:10px 12px 6px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;width:calc(100% - 24px)}
+#pages{flex:1;overflow:auto;padding:4px 8px 12px}
+.pg{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.pg:hover{background:#f3f2ee}
+.pg.on{background:var(--soft);color:var(--accent);font-weight:600}
+.pg .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pg .dt{color:var(--muted);font-size:11px;font-weight:400;white-space:nowrap}
+.pg .x{visibility:hidden;color:#b55;border:0;background:none;padding:0 4px}
+.pg:hover .x{visibility:visible}
+#side .foot{padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+#side .foot button{font-size:13px;padding:4px 8px}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+#bar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+#bar .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+#bar button{padding:4px 9px;min-width:34px}
+#status{margin-left:auto;color:var(--muted);font-size:12px}
+#doc{flex:1;overflow:auto;padding:28px 16px 80px}
+#paper{max-width:840px;margin:0 auto;background:var(--panel);padding:44px 60px 80px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.06);min-height:85vh}
+#title{width:100%;border:0;outline:none;font-size:34px;font-weight:700;background:none;margin:0 0 14px;padding:0}
+#body{outline:none;font-size:16px;line-height:1.75;min-height:60vh;word-wrap:break-word}
+#body:empty::before{content:"Bắt đầu viết…";color:var(--muted)}
+#body h1{font-size:28px;margin:18px 0 8px}
+#body h2{font-size:22px;margin:16px 0 6px}
+#body img{max-width:100%;height:auto;border-radius:6px;display:block;margin:10px 0}
+#body table{border-collapse:collapse;width:100%;margin:12px 0}
+#body td,#body th{border:1px solid #c9c7c0;padding:7px 9px;min-width:70px;vertical-align:top}
+#body th{background:#f5f4f0;text-align:left}
+#body blockquote{margin:10px 0;padding:4px 14px;border-left:3px solid var(--accent);color:#444}
+#body pre{background:#f4f3ef;padding:12px;border-radius:6px;overflow:auto;font-family:Consolas,monospace;font-size:14px;white-space:pre-wrap}
+#body ul,#body ol{padding-left:26px}
+.diagram{margin:12px 0;padding:10px;text-align:center;background:#fbfbf9;border:1px dashed var(--line);border-radius:8px}
+.diagram svg{max-width:100%;height:auto}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:10}
+.ov.show{display:flex}
+.box{background:#fff;border-radius:10px;padding:18px;width:min(900px,94vw);max-height:92vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.box h3{margin:0 0 12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.row label{font-size:14px;color:#444;display:flex;gap:6px;align-items:center}
+input[type=number]{width:70px;padding:5px;border:1px solid var(--line);border-radius:6px}
+input[type=color]{width:40px;height:32px;border:0;background:none}
+#dc{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+textarea#dsrc{width:100%;height:130px;padding:10px;border:1px solid var(--line);border-radius:6px;font-family:Consolas,monospace;font-size:14px}
+#dprev{margin-top:10px;min-height:120px;border:1px solid var(--line);border-radius:6px;padding:8px;overflow:auto;background:#fcfcfb;text-align:center}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.box .end{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+#menuBtn{display:none}
+#scrim{display:none}
+/* Điện thoại và máy tính bảng: thanh bên thành ngăn kéo */
+@media (max-width:760px){
+  input,textarea{font-size:16px}
+  #side{position:fixed;left:0;top:0;bottom:0;z-index:20;width:84vw;max-width:320px;min-width:0;transform:translateX(-100%);transition:transform .2s ease;box-shadow:0 0 24px rgba(0,0,0,.2);padding-top:env(safe-area-inset-top)}
+  body.nav-open #side{transform:none}
+  body.nav-open #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:15}
+  #menuBtn{display:inline-block;padding:8px 12px;min-height:40px}
+  #bar{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top));-webkit-overflow-scrolling:touch}
+  #bar button{flex:0 0 auto;padding:8px 11px;min-height:40px}
+  #bar .sep{flex:0 0 auto}
+  #status{display:none}
+  #doc{padding:10px 0 60px}
+  #paper{padding:22px 18px 60px;border-radius:0;box-shadow:none;min-height:80vh}
+  #title{font-size:26px}
+  #body{font-size:17px}
+  #side .top button,#side .foot button{min-height:40px}
+  .pg{padding:12px 10px}
+  .pg .x{visibility:visible}
+  .box{padding:14px;max-height:88vh}
+  #dc{max-height:55vh}
+}
+@media print{
+  #side,#bar,#status{display:none!important}
+  body{display:block;overflow:visible;background:#fff}
+  main{display:block}
+  #doc{padding:0;overflow:visible}
+  #paper{box-shadow:none;padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<aside id="side">
+  <div class="top"><h1>Sổ tay</h1><button id="newBtn" class="pri">+ Trang</button></div>
+  <input id="search" placeholder="Tìm trang…">
+  <div id="pages"></div>
+  <div class="foot">
+    <button id="expBtn">Xuất JSON</button>
+    <button id="impBtn">Nhập JSON</button>
+    <button id="pdfBtn">In / PDF</button>
+    <input type="file" id="impFile" accept="application/json" hidden>
+  </div>
+</aside>
+<div id="scrim"></div>
+
+<main>
+  <div id="bar">
+    <button id="menuBtn" title="Danh sách trang">☰</button>
+    <button data-c="bold"><b>B</b></button>
+    <button data-c="italic"><i>I</i></button>
+    <button data-c="underline"><u>U</u></button>
+    <button data-c="strikeThrough"><s>S</s></button>
+    <span class="sep"></span>
+    <button data-b="H1">H1</button>
+    <button data-b="H2">H2</button>
+    <button data-b="P">Thường</button>
+    <button data-b="BLOCKQUOTE">❝</button>
+    <button data-b="PRE">Mã</button>
+    <span class="sep"></span>
+    <button data-c="insertUnorderedList">• Danh sách</button>
+    <button data-c="insertOrderedList">1. Danh sách</button>
+    <button data-c="insertHorizontalRule">─ Kẻ</button>
+    <span class="sep"></span>
+    <button id="tblBtn">Bảng</button>
+    <button id="imgBtn">Ảnh</button>
+    <button id="drwBtn">Vẽ</button>
+    <button id="dgBtn">Sơ đồ</button>
+    <input type="file" id="imgIn" accept="image/*" hidden>
+    <span id="status"></span>
+  </div>
+  <div id="doc"><div id="paper">
+    <input id="title" placeholder="Tiêu đề">
+    <div id="body" contenteditable="true" spellcheck="true"></div>
+  </div></div>
+</main>
+
+<!-- Hộp vẽ tay -->
+<div class="ov" id="mDraw"><div class="box">
+  <h3>Vẽ tay</h3>
+  <div class="row">
+    <label>Màu <input type="color" id="dColor" value="#1f1f1f"></label>
+    <label>Độ dày <input type="range" id="dSize" min="1" max="30" value="3"></label>
+    <button id="dPen" class="pri">Bút</button>
+    <button id="dEr">Tẩy</button>
+    <button id="dUndo">Hoàn tác</button>
+    <button id="dClear">Xóa hết</button>
+  </div>
+  <canvas id="dc" width="800" height="480"></canvas>
+  <div class="end"><button data-close>Hủy</button><button id="dIns" class="pri">Chèn vào trang</button></div>
+</div></div>
+
+<!-- Hộp sơ đồ -->
+<div class="ov" id="mDg"><div class="box">
+  <h3>Sơ đồ</h3>
+  <textarea id="dsrc" spellcheck="false">Ý tưởng -> Lập kế hoạch : bước 1
+Lập kế hoạch -> Làm thử
+Làm thử -> Góp ý
+Góp ý -> Hoàn thiện
+Góp ý -> Làm thử : lặp lại</textarea>
+  <div class="hint">Mỗi dòng là một mũi tên "Từ -> Đến", thêm ": nhãn" nếu cần. Dòng chỉ có tên sẽ tạo một ô lẻ.</div>
+  <div id="dprev"></div>
+  <div class="end"><button data-close>Hủy</button><button id="dgIns" class="pri">Chèn vào trang</button></div>
+</div></div>
+
+<!-- Hộp chèn bảng -->
+<div class="ov" id="mTbl"><div class="box" style="width:min(380px,94vw)">
+  <h3>Chèn bảng</h3>
+  <div class="row">
+    <label>Số hàng <input type="number" id="tR" value="3" min="1" max="30"></label>
+    <label>Số cột <input type="number" id="tC" value="3" min="1" max="12"></label>
+  </div>
+  <div class="hint">Hàng đầu là tiêu đề. Bấm vào ô để gõ.</div>
+  <div class="end"><button data-close>Hủy</button><button id="tIns" class="pri">Chèn</button></div>
+</div></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const KEY = 'so-tay-v1';
+const body = $('#body'), titleEl = $('#title'), pagesEl = $('#pages'), statusEl = $('#status');
+let state = load();
+let saveT = null, flashT = null, lastRange = null;
+
+/* ---------- dữ liệu ---------- */
+function uid(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function newPage(title, html){ return { id: uid(), title: title || 'Trang mới', html: html || '', updated: Date.now() }; }
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if(s && Array.isArray(s.pages) && s.pages.length) return s;
+  }catch(e){}
+  const p = newPage('Trang đầu tiên');
+  return { pages: [p], cur: p.id };
+}
+function cur(){ return state.pages.find(p => p.id === state.cur) || state.pages[0]; }
+function flushCur(){ const p = cur(); if(!p) return; p.html = body.innerHTML; p.title = titleEl.value; }
+function persist(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); flash('Đã lưu'); }
+  catch(e){ flash('Không lưu được: bộ nhớ trình duyệt đầy. Hãy xuất JSON và xóa bớt ảnh.'); }
+}
+function queueSave(){ flash('Đang lưu…'); clearTimeout(saveT); saveT = setTimeout(persist, 400); }
+function flash(m){
+  statusEl.textContent = m; clearTimeout(flashT);
+  flashT = setTimeout(() => statusEl.textContent = '', 2500);
+}
+function setPageView(p){
+  lastRange = null;
+  titleEl.value = p.title;
+  body.innerHTML = p.html;
+}
+
+/* ---------- danh sách trang ---------- */
+function renderList(){
+  const q = $('#search').value.trim().toLowerCase();
+  pagesEl.innerHTML = '';
+  state.pages.filter(p => !q || p.title.toLowerCase().includes(q)).forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'pg' + (p.id === state.cur ? ' on' : '');
+    d.innerHTML = '<span class="nm"></span><span class="dt"></span><button class="x" title="Xóa trang">✕</button>';
+    d.querySelector('.nm').textContent = p.title || 'Không tiêu đề';
+    d.querySelector('.dt').textContent = new Date(p.updated).toLocaleDateString('vi-VN');
+    d.onclick = e => {
+      if(e.target.classList.contains('x')) deletePage(p.id);
+      else openPage(p.id);
+    };
+    pagesEl.appendChild(d);
+  });
+}
+function openPage(id){
+  flushCur();
+  state.cur = id;
+  setPageView(cur());
+  renderList();
+}
+function deletePage(id){
+  const p = state.pages.find(x => x.id === id); if(!p) return;
+  if(!confirm('Xóa trang "' + (p.title || '') + '"? Không khôi phục được.')) return;
+  flushCur();
+  state.pages = state.pages.filter(x => x.id !== id);
+  if(!state.pages.length) state.pages.push(newPage());
+  if(state.cur === id || !state.pages.find(x => x.id === state.cur)) state.cur = state.pages[0].id;
+  setPageView(cur());
+  renderList();
+  persist();
+}
+$('#newBtn').onclick = () => {
+  flushCur();
+  const p = newPage();
+  state.pages.unshift(p);
+  state.cur = p.id;
+  setPageView(p);
+  renderList();
+  persist();
+  titleEl.focus(); titleEl.select();
+};
+$('#search').oninput = renderList;
+
+/* ---------- con trỏ và chèn nội dung ---------- */
+document.addEventListener('selectionchange', () => {
+  const s = getSelection();
+  if(s.rangeCount && body.contains(s.anchorNode)) lastRange = s.getRangeAt(0).cloneRange();
+});
+function focusBody(){
+  body.focus();
+  if(lastRange && body.contains(lastRange.startContainer)){
+    const s = getSelection(); s.removeAllRanges(); s.addRange(lastRange);
+  }
+}
+function placeEnd(){
+  const r = document.createRange(); r.selectNodeContents(body); r.collapse(false);
+  lastRange = r; focusBody();
+}
+function insertHTML(html){
+  focusBody();
+  if(!lastRange) placeEnd();
+  document.execCommand('insertHTML', false, html);
+  body.dispatchEvent(new Event('input'));
+}
+
+/* ---------- thanh công cụ ---------- */
+document.querySelectorAll('#bar button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+  focusBody(); document.execCommand(b.dataset.c, false, null); body.dispatchEvent(new Event('input'));
+});
+document.querySelectorAll('[data-b]').forEach(b => b.onclick = () => {
+  focusBody(); document.execCommand('formatBlock', false, b.dataset.b); body.dispatchEvent(new Event('input'));
+});
+
+/* ---------- modal ---------- */
+function openM(sel){ document.querySelectorAll('.ov').forEach(o => o.classList.remove('show')); $(sel).classList.add('show'); }
+function closeM(){ document.querySelectorAll('.ov').forEach(o => o.classList.remove('show')); }
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeM);
+document.querySelectorAll('.ov').forEach(o => o.addEventListener('mousedown', e => { if(e.target === o) closeM(); }));
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeM(); });
+
+/* ---------- ảnh ---------- */
+function shrink(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onerror = reject;
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const max = 1400, k = Math.min(1, max / Math.max(im.width, im.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        const x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(im, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', 0.85));
+      };
+      im.onerror = reject;
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+$('#imgBtn').onclick = () => $('#imgIn').click();
+$('#imgIn').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if(!f) return;
+  try{ insertHTML('<img src="' + await shrink(f) + '" alt="">'); }
+  catch(err){ flash('Không đọc được ảnh'); }
+};
+body.addEventListener('paste', e => {
+  const f = [...(e.clipboardData ? e.clipboardData.files : [])].find(x => x.type.startsWith('image/'));
+  if(!f) return;
+  e.preventDefault();
+  shrink(f).then(u => insertHTML('<img src="' + u + '" alt="">'));
+});
+
+/* ---------- bảng ---------- */
+$('#tblBtn').onclick = () => openM('#mTbl');
+$('#tIns').onclick = () => {
+  const r = Math.max(1, Math.min(30, +$('#tR').value || 3));
+  const c = Math.max(1, Math.min(12, +$('#tC').value || 3));
+  let h = '<table>';
+  for(let i = 0; i < r; i++){
+    h += '<tr>';
+    for(let j = 0; j < c; j++) h += i === 0 ? '<th>&nbsp;</th>' : '<td>&nbsp;</td>';
+    h += '</tr>';
+  }
+  h += '</table><p><br></p>';
+  closeM(); insertHTML(h);
+};
+
+/* ---------- vẽ tay ---------- */
+const dc = $('#dc'), dx = dc.getContext('2d');
+let tool = 'pen', undoS = [], drawing = false, lp = null;
+function clearCanvas(){ dx.fillStyle = '#fff'; dx.fillRect(0, 0, dc.width, dc.height); }
+clearCanvas();
+function setTool(t){
+  tool = t;
+  $('#dPen').classList.toggle('pri', t === 'pen');
+  $('#dEr').classList.toggle('pri', t === 'eraser');
+}
+function snap(){ undoS.push(dx.getImageData(0, 0, dc.width, dc.height)); if(undoS.length > 40) undoS.shift(); }
+function pt(e){
+  const r = dc.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * dc.width / r.width, y: (e.clientY - r.top) * dc.height / r.height };
+}
+function seg(a, b){
+  dx.beginPath(); dx.moveTo(a.x, a.y); dx.lineTo(b.x, b.y);
+  dx.lineCap = 'round'; dx.lineJoin = 'round';
+  if(tool === 'eraser'){ dx.strokeStyle = '#fff'; dx.lineWidth = $('#dSize').value * 3; }
+  else { dx.strokeStyle = $('#dColor').value; dx.lineWidth = $('#dSize').value; }
+  dx.stroke();
+}
+$('#drwBtn').onclick = () => { clearCanvas(); undoS = []; setTool('pen'); openM('#mDraw'); };
+$('#dPen').onclick = () => setTool('pen');
+$('#dEr').onclick = () => setTool('eraser');
+$('#dUndo').onclick = () => { if(undoS.length) dx.putImageData(undoS.pop(), 0, 0); };
+$('#dClear').onclick = () => { snap(); clearCanvas(); };
+dc.addEventListener('pointerdown', e => { snap(); drawing = true; dc.setPointerCapture(e.pointerId); lp = pt(e); seg(lp, lp); });
+dc.addEventListener('pointermove', e => { if(!drawing) return; const p = pt(e); seg(lp, p); lp = p; });
+const stopDraw = () => { drawing = false; };
+dc.addEventListener('pointerup', stopDraw);
+dc.addEventListener('pointercancel', stopDraw);
+$('#dIns').onclick = () => {
+  const u = dc.toDataURL('image/png');
+  closeM();
+  insertHTML('<img src="' + u + '" alt="Bản vẽ">');
+};
+
+/* ---------- sơ đồ ---------- */
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function buildDiagram(src){
+  const nodes = new Map(), order = [], edges = [];
+  const add = n => { if(!nodes.has(n)){ nodes.set(n, { lv: -1 }); order.push(n); } return n; };
+  src.split('\n').map(s => s.trim()).filter(Boolean).forEach(line => {
+    const m = line.match(/^(.+?)\s*->\s*(.+?)(?:\s*:\s*(.+))?$/);
+    if(m){
+      const a = add(m[1].trim()), b = add(m[2].trim());
+      edges.push({ a, b, t: (m[3] || '').trim() });
+    } else add(line);
+  });
+  if(!order.length) return '';
+
+  // Xếp cột theo khoảng cách từ nút gốc (BFS)
+  const hasIn = new Set(edges.map(e => e.b));
+  const roots = order.filter(n => !hasIn.has(n));
+  const q = [];
+  (roots.length ? roots : [order[0]]).forEach(r => { nodes.get(r).lv = 0; q.push(r); });
+  while(q.length){
+    const n = q.shift(), lv = nodes.get(n).lv;
+    edges.forEach(e => {
+      if(e.a === n){ const t = nodes.get(e.b); if(t.lv < 0){ t.lv = lv + 1; q.push(e.b); } }
+    });
+  }
+  order.forEach(n => { if(nodes.get(n).lv < 0) nodes.get(n).lv = 0; });
+
+  const cols = new Map();
+  order.forEach(n => {
+    const lv = nodes.get(n).lv;
+    if(!cols.has(lv)) cols.set(lv, []);
+    cols.get(lv).push(n);
+  });
+  const maxLv = Math.max(...cols.keys());
+  const rows = Math.max(...[...cols.values()].map(c => c.length));
+  const W = 200, H = 74, NW = 160, NH = 46, PAD = 12;
+  const pos = new Map();
+  cols.forEach((list, lv) => {
+    const off = (rows - list.length) * H / 2;
+    list.forEach((n, i) => pos.set(n, { x: PAD + lv * W, y: PAD + off + i * H }));
+  });
+  const width = PAD * 2 + maxLv * W + NW;
+  const height = PAD * 2 + rows * H - (H - NH);
+  const mid = 'ar' + Math.random().toString(36).slice(2, 8);
+
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Segoe UI, sans-serif">`
+    + `<defs><marker id="${mid}" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2f6f6a"/></marker></defs>`;
+  edges.forEach(e => {
+    const A = pos.get(e.a), B = pos.get(e.b);
+    const x1 = A.x + NW, y1 = A.y + NH / 2, x2 = B.x, y2 = B.y + NH / 2;
+    svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2f6f6a" stroke-width="1.6" marker-end="url(#${mid})"/>`;
+    if(e.t) svg += `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 6}" text-anchor="middle" font-size="12" fill="#555" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(e.t)}</text>`;
+  });
+  order.forEach(n => {
+    const p = pos.get(n);
+    const short = n.length > 20 ? n.slice(0, 19) + '…' : n;
+    svg += `<g><rect x="${p.x}" y="${p.y}" width="${NW}" height="${NH}" rx="8" fill="#e6f0ee" stroke="#2f6f6a" stroke-width="1.4"/>`
+      + `<text x="${p.x + NW / 2}" y="${p.y + NH / 2 + 4.5}" text-anchor="middle" font-size="13" fill="#1f1f1f"><title>${esc(n)}</title>${esc(short)}</text></g>`;
+  });
+  return svg + '</svg>';
+}
+function renderDg(){ $('#dprev').innerHTML = buildDiagram($('#dsrc').value) || '<span class="hint">Chưa có nội dung.</span>'; }
+$('#dgBtn').onclick = () => { openM('#mDg'); renderDg(); };
+$('#dsrc').addEventListener('input', renderDg);
+$('#dgIns').onclick = () => {
+  const s = buildDiagram($('#dsrc').value);
+  if(!s){ flash('Sơ đồ đang trống'); return; }
+  closeM();
+  insertHTML('<div class="diagram" contenteditable="false">' + s + '</div><p><br></p>');
+};
+
+/* ---------- xuất, nhập, in ---------- */
+$('#expBtn').onclick = () => {
+  flushCur(); persist();
+  const blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'so-tay-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('#impBtn').onclick = () => $('#impFile').click();
+$('#impFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if(!f) return;
+  try{
+    const s = JSON.parse(await f.text());
+    if(!Array.isArray(s.pages)) throw new Error('bad');
+    flushCur();
+    const ids = new Set(state.pages.map(p => p.id));
+    let added = 0;
+    s.pages.forEach(p => { if(p && p.id && !ids.has(p.id)){ state.pages.push(p); added++; } });
+    setPageView(cur());
+    renderList(); persist();
+    flash('Đã nhập ' + added + ' trang');
+  }catch(err){ alert('File không hợp lệ.'); }
+};
+$('#pdfBtn').onclick = () => { flushCur(); window.print(); };
+
+/* ---------- khởi động ---------- */
+setPageView(cur());
+renderList();
+titleEl.addEventListener('input', () => { cur().title = titleEl.value; queueSave(); renderList(); });
+body.addEventListener('input', () => { cur().html = body.innerHTML; cur().updated = Date.now(); queueSave(); });
+window.addEventListener('beforeunload', () => { flushCur(); persist(); });
+
+// Mở/đóng ngăn kéo trang trên điện thoại
+$('#menuBtn').onclick = () => document.body.classList.toggle('nav-open');
+$('#scrim').onclick = () => document.body.classList.remove('nav-open');
+pagesEl.addEventListener('click', () => document.body.classList.remove('nav-open'));
+$('#newBtn').addEventListener('click', () => document.body.classList.remove('nav-open'));
+
+// Cho phép cài app (PWA) và dùng khi ngoại tuyến; cần chạy qua http(s), không chạy khi mở file trực tiếp
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
