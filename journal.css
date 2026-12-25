@@ -1,0 +1,89 @@
+/* ---------- hàng cảm xúc, thời tiết, nhãn ---------- */
+.jrow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;position:relative}
+.jrow button{min-height:28px;height:28px;padding:0 9px;font-size:12px;border-radius:999px;white-space:nowrap}
+.jchip{display:flex;align-items:center;gap:4px;background:var(--paper);color:inherit}
+.jchip img{width:20px;height:20px}
+.jchip.empty{color:var(--muted);border-style:dashed}
+.jchip.empty img{filter:grayscale(1);opacity:.5}
+.jtag{background:rgba(31,138,130,.14);border-color:transparent;color:inherit}
+.jtag.add{background:none;border:1px dashed var(--line);color:var(--muted)}
+.jday{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.jdate{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.jdate.show{position:static;width:auto;height:auto;opacity:1;pointer-events:auto}
+.body blockquote.ask{font-style:italic;color:var(--muted)}
+.jpop{position:fixed;z-index:35;background:#fffdf8;border:2px solid #23302f;border-radius:16px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 16px)}
+.jchoose{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.jchoose button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;border-color:transparent;background:none;padding:5px}
+.jchoose button.on{background:var(--soft);border-color:var(--accent)}
+.jchoose img{width:40px;height:40px}
+/* trang viết dành chỗ cho lớp mực phía trên, hàng này vẫn bấm được khi đang gõ chữ */
+.drawing .jrow{pointer-events:none}
+
+/* ---------- bảng nhật ký ---------- */
+.shelf-head .jbtn{display:flex;align-items:center;gap:6px}
+.shelf-head .jbtn img{width:24px;height:24px}
+#jTabs{display:flex;gap:6px;margin-bottom:10px}
+#jTabs button{flex:1}
+#jTabs button.on{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+#jBody{height:min(600px,66vh);overflow:auto;padding-right:2px}
+#jBody h4{margin:14px 0 6px;font-family:var(--serif)}
+.jmonth{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:var(--serif);font-size:18px}
+.jgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.jgrid i{font-style:normal;font-size:12px;color:var(--muted)}
+.jgrid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;height:48px;min-height:0;padding:2px 0;font-size:13px;border-color:transparent;background:#fff}
+.jgrid button.has{background:#fdf1d3}
+.jgrid button.today{border-color:#e05544;font-weight:700}
+.jgrid button.on{box-shadow:0 0 0 2px var(--accent)}
+.jgrid img{width:22px;height:22px}
+.jentry{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-bottom:6px}
+.jentry img{width:30px;height:30px;flex:0 0 auto}
+.jentry div{min-width:0}
+.jentry b,.jentry small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jentry small{color:var(--muted)}
+.jcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.jcards div{background:#fdf1d3;border-radius:14px;padding:12px 6px;text-align:center}
+.jcards b{display:block;font-size:30px;font-family:var(--serif)}
+.jcards span{font-size:12px;color:var(--muted)}
+.jbar{display:grid;grid-template-columns:28px 90px 1fr 26px;gap:8px;align-items:center;margin-bottom:6px;font-size:13px}
+.jbar img{width:28px;height:28px}
+.jbar em{font-style:normal}
+.jbar span{height:12px;background:#eee8da;border-radius:6px;overflow:hidden}
+.jbar span i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.jfind{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.printmeta{font-size:13px;color:#666;margin-bottom:6px}
+@media print{.jpop,.jrow{display:none!important}}
+
+/* ---------- ghi âm ---------- */
+.jaudio{display:flex;flex-direction:column;gap:4px}
+.jaudio:not(:empty){margin-bottom:8px}
+.jaudio div{display:flex;align-items:center;gap:6px}
+.jaudio small{color:var(--muted);white-space:nowrap}
+.jaudio audio{flex:1;min-width:0;height:34px}
+.jaudio button{min-height:28px;height:28px;padding:0 8px}
+.drawing .jaudio{pointer-events:none}
+#recBar,#remindBar{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:60;display:flex;align-items:center;gap:10px;background:#fffdf8;border:2px solid #23302f;border-radius:999px;padding:6px 8px 6px 14px;box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:nowrap}
+#remindBar{top:60px}
+#recBar[hidden],#remindBar[hidden]{display:none}
+#recBar i{width:12px;height:12px;border-radius:50%;background:#e05544;animation:blink 1s infinite alternate}
+@keyframes blink{to{opacity:.25}}
+
+/* ---------- khóa và cài đặt ---------- */
+#lock{display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;background:#f3eee2;overflow:auto}
+html.locked #lock{display:flex}
+html.locked body>*:not(#lock):not(script){display:none!important}
+#lockForm{display:flex;flex-direction:column;gap:8px;align-items:center;width:min(300px,88vw);margin:auto}
+#lockForm img{width:88px}
+#lockForm h2{margin:0;font-family:var(--serif)}
+#lockForm input,#mSet .field{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+#mSet .field{margin-bottom:6px}
+#mSet .field[hidden]{display:none}
+#lockForm p{margin:0;min-height:1.2em;color:#b0392b;font-size:14px}
+#lockForm .link{border:0;background:none;text-decoration:underline;color:var(--muted)}
+#lockForgot{display:flex;gap:6px;width:100%}
+#lockForgot[hidden]{display:none}
+#mSet .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+#mSet h3{margin:8px 0 4px}
+#mSet input[type=time]{padding:6px 10px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+#mSet .code{background:#fdf1d3;border-radius:12px;padding:10px;font-size:13px}
+#mSet .code b{display:block;font-size:22px;letter-spacing:2px;text-align:center;margin-top:6px;user-select:all}
+@media print{#recBar,#remindBar,.jaudio,#lock{display:none!important}}

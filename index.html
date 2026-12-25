@@ -248,6 +248,9 @@ button:active:not(:disabled){transform:scale(.95)}
   .rings{width:28px;left:-8px}
 }
 </style>
+<link rel="stylesheet" href="ink.css">
+<link rel="stylesheet" href="journal.css">
+<script>if(localStorage.getItem('so-tay-lock')) document.documentElement.classList.add('locked');</script>
 </head>
 <body>
 
@@ -256,6 +259,9 @@ button:active:not(:disabled){transform:scale(.95)}
   <div class="wrap">
     <div class="shelf-head">
       <div class="hello"><img src="art/ke-so.svg" alt=""><h1>Kệ sổ của tôi</h1></div>
+      <button id="todayBtn" class="pri">✎ Viết hôm nay</button>
+      <button id="journalBtn" class="jbtn"><img src="art/d-lich.svg" alt="">Lịch</button>
+      <button id="setBtn">🔒 Khóa và nhắc</button>
       <button id="expBtn">Xuất JSON</button>
       <button id="impBtn">Nhập JSON</button>
       <input type="file" id="impFile" accept=".json,application/json" hidden>
@@ -270,7 +276,11 @@ button:active:not(:disabled){transform:scale(.95)}
     <button id="backBtn">‹ Kệ sổ</button>
     <span id="bookName"></span>
     <span id="status"></span>
-    <button id="menuBtn" class="ico"><img src="art/i-muc-luc.svg" alt="">Mục lục</button>
+    <button id="undoBtn" class="sq" title="Hoàn tác" aria-label="Hoàn tác"><img src="art/d-hoantac.svg" alt=""></button>
+    <button id="redoBtn" class="sq" title="Làm lại" aria-label="Làm lại"><img src="art/d-lamlai.svg" alt=""></button>
+    <button id="addBtn" class="sq" title="Trang mới" aria-label="Trang mới"><img src="art/d-themtrang.svg" alt=""></button>
+    <button id="calBtn" class="sq" title="Lịch nhật ký" aria-label="Lịch nhật ký"><img src="art/d-lich.svg" alt=""></button>
+    <button id="menuBtn" class="sq" title="Mục lục" aria-label="Mục lục"><img src="art/i-muc-luc.svg" alt=""></button>
   </div>
   <div id="bar">
     <div id="tabs" role="tablist">
@@ -288,11 +298,13 @@ button:active:not(:disabled){transform:scale(.95)}
       <div class="grp"><div class="tools">
         <button class="big" data-c="insertUnorderedList"><img src="art/i-cham.svg" alt="">Dấu chấm</button>
         <button class="big" data-c="insertOrderedList"><img src="art/i-so.svg" alt="">Đánh số</button>
+        <button class="big" id="todoBtn"><img src="art/n-dung.svg" alt="">Việc làm</button>
       </div><span>Đoạn văn</span></div>
       <div class="grp"><div class="tools">
         <button class="sty" data-b="P"><i>Aa</i>Thường</button>
         <button class="sty s1" data-b="H1"><i>Aa</i>Tiêu đề 1</button>
         <button class="sty s2" data-b="H2"><i>Aa</i>Tiêu đề 2</button>
+        <button class="sty" data-b="H3"><i><b>Aa</b></i>Tiêu đề 3</button>
         <button class="sty sq" data-b="BLOCKQUOTE"><i>Aa</i>Trích dẫn</button>
         <button class="sty sc" data-b="PRE"><i>{ }</i>Mã</button>
       </div><span>Kiểu</span></div>
@@ -324,12 +336,36 @@ button:active:not(:disabled){transform:scale(.95)}
     </div>
   </div>
   <div id="desk"><div id="book"><div id="spread"></div><div class="rings"></div></div></div>
+  <div id="selBar" hidden>
+    <button data-sel="small">Nhỏ lại</button><button data-sel="big">To lên</button><button data-sel="dup">Nhân đôi</button><button data-sel="color">Đổi màu</button><button data-sel="del" class="danger">Xóa</button>
+  </div>
+  <div id="traceBar" hidden>
+    <label>Độ rõ <input type="range" id="trO" min="5" max="100" step="5"></label>
+    <label>Cỡ <input type="range" id="trZ" min="120" max="600" step="10"></label>
+    <div><button id="trDraw">Vẽ</button><button id="trMove">Di chuyển</button><label><input type="checkbox" id="trG"> Đen trắng</label><button id="trNew">Đổi ảnh</button><button id="trDel" class="danger">Bỏ</button></div>
+    <input type="file" id="traceIn" accept="image/*" hidden>
+  </div>
+  <div id="dockWrap"><div id="dock" role="toolbar" aria-label="Công cụ viết vẽ"></div></div>
   <div id="nav">
     <button id="prevBtn">‹ Lật trước</button>
     <span id="pageInfo"></span>
     <button id="nextBtn">Lật sau ›</button>
-    <button id="addBtn" class="pri">+ Trang mới</button>
   </div>
+</div>
+
+<div id="panel" hidden></div>
+<div id="calc" class="float" hidden>
+  <header><span>Máy tính</span><button class="x" aria-label="Đóng">✕</button></header>
+  <input id="calcIn" inputmode="none" placeholder="1/3 + 3/4" autocomplete="off">
+  <div id="calcOut"></div>
+  <div id="calcKeys"></div>
+  <button id="calcIns" class="pri wide">Chèn vào trang</button>
+</div>
+<div id="timer" class="float" hidden>
+  <header><span>Hẹn giờ</span><button class="x" aria-label="Đóng">✕</button></header>
+  <div id="tFace">05:00</div>
+  <div class="row"><button data-min="5">5'</button><button data-min="15">15'</button><button data-min="25">25'</button><button data-min="0">Bấm giờ</button></div>
+  <div class="row"><button id="tGo" class="pri">Chạy</button><button id="tReset">Đặt lại</button></div>
 </div>
 
 <aside id="side">
@@ -353,24 +389,57 @@ button:active:not(:disabled){transform:scale(.95)}
 <div id="imgHandle" title="Kéo để đổi cỡ ảnh" hidden></div>
 
 <!-- Hộp tạo / sửa sổ -->
-<div class="ov" id="mBook"><div class="box small">
+<div class="ov" id="mBook"><div class="box" style="width:min(460px,94vw);max-height:94vh">
   <h3 id="mBookTitle">Sổ mới</h3>
   <div class="row"><input type="text" id="bName" placeholder="Tên sổ, ví dụ: Nhật ký, Công việc" maxlength="60"></div>
-  <div class="hint" style="margin:0 0 8px">Bìa vẽ</div>
-  <div id="covers"></div>
-  <div class="hint" style="margin:0 0 8px">Hoặc bìa trơn một màu</div>
-  <div class="row" id="swatches"></div>
-  <div class="row"><label>Giấy
-    <select id="bPaper">
-      <option value="lined">Kẻ ngang</option>
-      <option value="grid">Ô vuông</option>
-      <option value="dot">Chấm</option>
-      <option value="mm">Ô li nhỏ</option>
-      <option value="cornell">Cornell</option>
-      <option value="music">Khuông nhạc</option>
-      <option value="plain">Trơn</option>
-    </select></label></div>
+  <div class="pv">
+    <button id="pvPaper" type="button"><i class="body"></i><span>Giấy</span></button>
+    <button id="pvCover" type="button"><span>Bìa</span></button>
+  </div>
+  <div id="pick"></div>
   <div class="end"><button id="bDel" class="danger left">Xóa sổ</button><button data-close>Hủy</button><button id="bSave" class="pri">Lưu</button></div>
+</div></div>
+
+<!-- Màn hình khóa -->
+<div id="lock">
+  <form id="lockForm">
+    <img src="art/icon-app.svg" alt="">
+    <h2>Sổ đang khóa</h2>
+    <input type="password" id="lockPass" placeholder="Mật khẩu" autocomplete="current-password">
+    <button class="pri">Mở sổ</button>
+    <p id="lockMsg" role="status"></p>
+    <button type="button" id="lockAsk" class="link">Quên mật khẩu?</button>
+    <div id="lockForgot" hidden>
+      <input id="lockCode" placeholder="Mã khôi phục" autocomplete="off">
+      <button type="button" id="lockReset">Gỡ khóa</button>
+    </div>
+  </form>
+</div>
+<div id="recBar" hidden><i></i> Đang ghi âm <b id="recTime">0:00</b><button id="recStop" class="pri">Dừng</button></div>
+<div id="remindBar" hidden><span>Đến giờ viết sổ rồi.</span><button id="remindGo" class="pri">Viết ngay</button><button id="remindNo" aria-label="Đóng">✕</button></div>
+
+<!-- Khóa và nhắc viết -->
+<div class="ov" id="mSet"><div class="box" style="width:min(420px,94vw);max-height:92vh;overflow:auto">
+  <h3>Khóa mật khẩu</h3>
+  <p class="hint" id="lkState"></p>
+  <input type="password" id="lkOld" class="field" placeholder="Mật khẩu cũ" autocomplete="current-password">
+  <input type="password" id="lkNew" class="field" placeholder="Mật khẩu mới (từ 4 ký tự)" autocomplete="new-password">
+  <input type="password" id="lkAgain" class="field" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+  <div class="btns"><button id="lkSet" class="pri">Đặt mật khẩu</button><button id="lkNow">Khóa ngay</button><button id="lkOff" class="danger">Tắt khóa</button></div>
+  <div id="lkCode" class="code" hidden>Chép mã khôi phục này ra nơi khác. Mã chỉ hiện một lần, dùng để gỡ khóa khi quên mật khẩu:<b id="lkCodeText"></b></div>
+  <p class="hint">Khóa che nội dung trong app, không mã hóa dữ liệu trên máy.</p>
+  <h3>Nhắc viết hằng ngày</h3>
+  <div class="btns"><label><input type="checkbox" id="rmOn"> Nhắc tôi lúc</label><input type="time" id="rmTime"></div>
+  <div class="btns"><button id="rmNote">Bật thông báo</button><button id="rmIcs">Thêm vào lịch điện thoại</button></div>
+  <p class="hint">App chỉ tự nhắc được khi đang mở. Muốn nhắc cả khi đã đóng app, hãy thêm vào lịch điện thoại.</p>
+  <div class="end"><button data-close class="pri">Xong</button></div>
+</div></div>
+
+<!-- Lịch nhật ký -->
+<div class="ov" id="mJournal"><div class="box" style="width:min(480px,94vw);max-height:94vh">
+  <div id="jTabs"><button data-j="cal">Lịch</button><button data-j="stat">Thống kê</button><button data-j="find">Tìm</button></div>
+  <div id="jBody"></div>
+  <div class="end"><button data-close class="pri">Đóng</button></div>
 </div></div>
 
 <!-- Hộp nền trang -->
@@ -444,6 +513,21 @@ const COLORS = ['#1f6f6a', '#d8583a', '#24405c', '#d99a12', '#6b3a5e', '#2b2b2b'
 const COVERS = { meo: ['Mèo ngủ', '#1f8a82'], cho: ['Chó dài', '#e05544'], ca: ['Cá vàng', '#27456b'], hoa: ['Bông hoa', '#f2b52a'],
   nui: ['Núi và nắng', '#6b3a5e'], ech: ['Chú ếch', '#4f9d45'], 'vu-tru': ['Vũ trụ', '#2f333a'], dua: ['Thuyền dưa', '#f59fd0'],
   'tho': ['Thỏ cà rốt', '#8a68c9'], 'cu': ['Cú đêm', '#27456b'], 'gau': ['Gấu mật ong', '#e8743b'], 'ca-voi': ['Cá voi', '#1f8a82'], 'xuong-rong': ['Xương rồng', '#f49ac1'], 'nam': ['Cây nấm', '#e0a96d'], 'bach-tuoc': ['Bạch tuộc', '#f2b52a'], 'canh-cut': ['Cánh cụt', '#27456b'] };
+// bìa vẽ bằng CSS: [tên, màu gáy, nền]
+const grad = (a, b) => `linear-gradient(160deg,${a},${b})`;
+const CSS_COVERS = {
+  'Chuyển màu': { 'g-dao': ['Đào', '#f0908a', grad('#f8d39b', '#f0868a')], 'g-nang': ['Nắng', '#f2c23a', grad('#f4bd3f', '#fdf05a')], 'g-hoanghon': ['Hoàng hôn', '#8e2f62', grad('#d23a63', '#45305c')],
+    'g-bien': ['Biển', '#1f7f9a', grad('#8fe0d2', '#1f5f9a')], 'g-rung': ['Rừng', '#2f7a55', grad('#b9df7a', '#1f6a55')], 'g-tim': ['Tím mơ', '#6b4bb8', grad('#f3b6e0', '#5a3fb0')] },
+  'Họa tiết': { 'p-cham': ['Chấm bi', '#1f8a82', 'radial-gradient(#fdf3d8 22%,transparent 24%) 0 0/22px 22px,#1f8a82'],
+    'p-soc': ['Kẻ sọc', '#e05544', 'repeating-linear-gradient(45deg,#e05544 0 12px,#f6b6a4 12px 18px)'],
+    'p-caro': ['Ca rô', '#27456b', 'repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 10px,transparent 10px 20px),repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 10px,transparent 10px 20px),#27456b'],
+    'p-gach': ['Gạch vui', '#f2b52a', 'conic-gradient(from 45deg,#f2b52a 25%,#fbe3a0 0 50%,#e8743b 0 75%,#fbe3a0 0) 0 0/34px 34px'],
+    'p-song': ['Sóng', '#3f7fb5', 'radial-gradient(circle at 50% 100%,transparent 9px,#d8ecf7 10px 12px,transparent 13px) 0 0/28px 14px,#3f7fb5'],
+    'p-sao': ['Đêm sao', '#2f333a', 'radial-gradient(#ffe27a 1.6px,transparent 2px) 0 0/26px 30px,radial-gradient(#fff 1px,transparent 1.5px) 13px 15px/26px 30px,#2f333a'] }
+};
+const ART_KEYS = Object.keys(COVERS);
+Object.values(CSS_COVERS).forEach(g => Object.assign(COVERS, g));
+const isArt = k => ART_KEYS.includes(k);
 const coverOf = b => COVERS.hasOwnProperty(b.cover) ? b.cover : '';
 const coverColor = b => coverOf(b) ? COVERS[coverOf(b)][1] : COLORS.includes(b.color) ? b.color : COLORS[0];
 let pickCover = 'meo';
@@ -492,6 +576,11 @@ function persist(){
   flash('Đã lưu');
 }
 function queueSave(){ flash('Đang lưu…'); clearTimeout(saveT); saveT = setTimeout(persist, 400); }
+function download(blob, name){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 function flash(m){ statusEl.textContent = m; clearTimeout(flashT); flashT = setTimeout(() => statusEl.textContent = '', 2500); }
 function toast(m){ const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 4000); }
 const fmtDate = t => new Date(t).toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -515,10 +604,10 @@ function renderShelf(){
     d.innerHTML = '<button class="cover"><span class="label"></span></button><div class="meta"><span></span><button class="edit">Sửa</button></div>';
     const c = d.querySelector('.cover');
     c.style.setProperty('--cover', coverColor(b));
-    if(coverOf(b)){
+    if(isArt(coverOf(b))){
       c.classList.add('art');
       c.insertAdjacentHTML('afterbegin', '<img src="art/bia-' + coverOf(b) + '.svg" alt="">');
-    }
+    } else if(coverOf(b)) c.style.background = COVERS[b.cover][2];
     c.onclick = () => openBook(b.id);
     d.querySelector('.label').textContent = b.title;
     d.querySelector('.meta span').textContent = b.pages.length + ' trang';
@@ -535,45 +624,87 @@ function editBook(b){
   editing = b;
   $('#mBookTitle').textContent = b ? 'Sửa sổ' : 'Sổ mới';
   $('#bName').value = b ? b.title : '';
-  $('#bPaper').value = b ? b.paper : 'lined';
+  pickPaper = b && PAPERS.hasOwnProperty(b.paper) ? b.paper : 'lined';
+  pickTab = b ? 'cover' : 'paper';
   pickColor = b ? b.color : COLORS[0];
-  pickCover = b ? coverOf(b) : Object.keys(COVERS)[state.books.length % Object.keys(COVERS).length];
+  pickCover = b ? coverOf(b) : ART_KEYS[state.books.length % ART_KEYS.length];
   $('#bDel').hidden = !b;
-  renderSwatches();
+  renderPick();
   openM('#mBook');
   if(!b) $('#bName').focus();
 }
-function renderSwatches(){
-  const box = $('#covers');
-  box.innerHTML = '';
-  Object.entries(COVERS).forEach(([k, [name, color]]) => {
-    const el = document.createElement('button');
-    el.className = 'pick' + (k === pickCover ? ' on' : '');
-    el.style.background = color;
-    el.title = name; el.setAttribute('aria-label', 'Bìa ' + name);
-    el.innerHTML = '<img src="art/bia-' + k + '.svg" alt="">';
-    el.onclick = () => { pickCover = k; renderSwatches(); };
-    box.appendChild(el);
-  });
-  const s = $('#swatches');
-  s.innerHTML = '';
-  COLORS.forEach((c, i) => {
-    const el = document.createElement('button');
-    el.className = 'sw' + (!pickCover && c === pickColor ? ' on' : '');
-    el.style.background = c;
-    el.setAttribute('aria-label', 'Màu bìa ' + (i + 1));
-    el.onclick = () => { pickColor = c; pickCover = ''; renderSwatches(); };
-    s.appendChild(el);
-  });
+const PAPER_GROUPS = { 'Kẻ ngang': ['lined-s', 'lined', 'lined-l', 'lined-v', 'legal', 'mm'], 'Ô vuông': ['grid-s', 'grid-sb', 'grid', 'grid-l'],
+  'Tập viết': ['oli', 'tian', 'vert'], 'Chấm, lưới và trơn': ['dot-s', 'dot', 'iso', 'hex', 'plain'],
+  'Kế hoạch': ['todo', 'day', 'planner', 'month', 'habit', 'quad'], 'Học và sáng tác': ['cornell', 'vocab', 'story', 'music', 'tab'] };
+let pickPaper = 'lined', pickTab = 'paper';
+function coverButton(k, on){
+  const [name, color, css] = COVERS[k];
+  const el = document.createElement('button');
+  el.type = 'button';
+  el.className = 'pick' + (on ? ' on' : '');
+  el.style.background = css || color;
+  el.title = name; el.setAttribute('aria-label', 'Bìa ' + name);
+  if(!css) el.innerHTML = '<img src="art/bia-' + k + '.svg" alt="">';
+  el.onclick = () => { pickCover = k; renderPick(); };
+  return el;
 }
+function group(box, title){
+  const h = document.createElement('h4'); h.textContent = title;
+  const g = document.createElement('div'); g.className = 'grid';
+  box.append(h, g);
+  return g;
+}
+function renderPick(){
+  const box = $('#pick'), top = box.scrollTop, same = box.dataset.tab === pickTab;
+  box.innerHTML = ''; box.dataset.tab = pickTab;
+  const pvP = $('#pvPaper'), pvC = $('#pvCover');
+  pvP.className = 'paper-' + pickPaper + (pickTab === 'paper' ? ' on' : '');
+  pvC.className = pickTab === 'cover' ? 'on' : '';
+  pvC.style.background = pickCover ? COVERS[pickCover][2] || COVERS[pickCover][1] : pickColor;
+  pvC.innerHTML = (isArt(pickCover) ? '<img src="art/bia-' + pickCover + '.svg" alt="">' : '') + '<span>Bìa</span>';
+  if(pickTab === 'paper'){
+    Object.entries(PAPER_GROUPS).forEach(([title, keys]) => {
+      const g = group(box, title);
+      keys.forEach(k => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tile paper-' + k + (k === pickPaper ? ' on' : '');
+        b.innerHTML = '<span class="body"></span>' + PAPERS[k];
+        b.onclick = () => { pickPaper = k; renderPick(); };
+        g.appendChild(b);
+      });
+    });
+  } else {
+    let g = group(box, 'Hình vẽ');
+    ART_KEYS.forEach(k => g.appendChild(coverButton(k, k === pickCover)));
+    Object.entries(CSS_COVERS).forEach(([title, list]) => {
+      g = group(box, title);
+      Object.keys(list).forEach(k => g.appendChild(coverButton(k, k === pickCover)));
+    });
+    g = group(box, 'Một màu');
+    COLORS.forEach((c, i) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'pick' + (!pickCover && c === pickColor ? ' on' : '');
+      el.style.background = c;
+      el.setAttribute('aria-label', 'Bìa màu ' + (i + 1));
+      el.onclick = () => { pickColor = c; pickCover = ''; renderPick(); };
+      g.appendChild(el);
+    });
+  }
+  if(same) box.scrollTop = top;
+}
+$('#pvPaper').onclick = () => { pickTab = 'paper'; renderPick(); };
+$('#pvCover').onclick = () => { pickTab = 'cover'; renderPick(); };
 $('#bSave').onclick = () => {
   const title = $('#bName').value.trim() || 'Sổ chưa đặt tên';
-  if(editing) Object.assign(editing, { title, color: pickColor, cover: pickCover, paper: $('#bPaper').value });
-  else state.books.push({ ...newBook(title, pickColor, $('#bPaper').value), cover: pickCover });
+  if(editing) Object.assign(editing, { title, color: pickColor, cover: pickCover, paper: pickPaper });
+  else state.books.push({ ...newBook(title, pickColor, pickPaper), cover: pickCover });
   closeM(); persist(); renderShelf();
 };
 $('#bDel').onclick = () => {
   if(!editing || !confirm('Xóa sổ "' + editing.title + '" cùng ' + editing.pages.length + ' trang? Không khôi phục được.')) return;
+  VOICE.drop(editing.pages);
   state.books = state.books.filter(b => b !== editing);
   closeM(); persist(); renderShelf();
 };
@@ -586,11 +717,14 @@ function openBook(id){
   $('#bookName').textContent = book.title;
   $('#book').style.setProperty('--cover', coverColor(book));
   $('#search').value = '';
+  INK.reset();
+  state.last = book.id;
   renderSpread();
 }
 function closeBook(){
   selectImg(null);
   persist();
+  INK.reset();
   book = null; activeBody = null; lastRange = null;
   $('#bookView').hidden = true; $('#shelfView').hidden = false;
   renderShelf();
@@ -607,7 +741,7 @@ function makeSheet(i){
     return s;
   }
   s.innerHTML = '<div class="sh-head"><span></span><button>Xóa trang</button></div><input class="ttl" placeholder="Tiêu đề"><div class="body" contenteditable="true" spellcheck="true"></div><div class="pno"></div><img class="mascot" alt="">';
-  s.querySelector('.mascot').src = 'art/goc-' + (coverOf(book) || 'tron') + '.svg';
+  s.querySelector('.mascot').src = 'art/goc-' + (isArt(coverOf(book)) ? book.cover : 'tron') + '.svg';
   s.querySelector('.sh-head span').textContent = fmtDate(p.created);
   s.querySelector('.sh-head button').onclick = () => deletePage(p);
   s.querySelector('.pno').textContent = i + 1;
@@ -619,6 +753,8 @@ function makeSheet(i){
   body.addEventListener('input', () => { p.html = body.innerHTML; p.updated = Date.now(); queueSave(); });
   body.addEventListener('focus', () => { if(activeBody !== body){ activeBody = body; lastRange = null; } });
   body.addEventListener('paste', onPaste);
+  JOURNAL.decorate(s, p);
+  INK.attach(s, p);
   return s;
 }
 function renderSpread(anim){
@@ -627,10 +763,13 @@ function renderSpread(anim){
   const start = book.at - book.at % n;
   $('#bookView').classList.toggle('spread2', n === 2);
   selectImg(null);
+  INK.leavePage();
+  JOURNAL.closePop();
   spreadEl.innerHTML = '';
   for(let k = 0; k < n; k++) spreadEl.appendChild(makeSheet(start + k));
   activeBody = spreadEl.querySelectorAll('.sheet')[book.at - start].querySelector('.body');
   lastRange = null;
+  INK.sync();
   if(anim){
     const sheets = spreadEl.children;
     sheets[anim === 'next' ? sheets.length - 1 : 0].classList.add('flip-' + anim);
@@ -656,6 +795,7 @@ function addPage(){
 }
 function deletePage(p){
   if(!confirm('Xóa trang "' + (p.title || 'không tiêu đề') + '"? Không khôi phục được.')) return;
+  VOICE.drop([p]);
   book.pages.splice(book.pages.indexOf(p), 1);
   if(!book.pages.length) book.pages.push(newPage());
   renderSpread(); persist();
@@ -669,7 +809,7 @@ wide.addEventListener('change', () => { if(book) renderSpread(); });
 let touch = null;
 spreadEl.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
 spreadEl.addEventListener('touchend', e => {
-  if(!touch || !getSelection().isCollapsed || e.target.closest('table,pre,input')) return;
+  if(!touch || INK.tool !== 'text' || !getSelection().isCollapsed || e.target.closest('table,pre,input')) return;
   const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
   if(Math.abs(dx) > 70 && Math.abs(dy) < 45) flip(dx < 0 ? 1 : -1);
   touch = null;
@@ -686,7 +826,7 @@ function renderToc(){
     const d = document.createElement('div');
     d.className = 'pg' + (i === book.at ? ' on' : '');
     d.innerHTML = '<span class="n"></span><span class="nm"></span>';
-    d.querySelector('.n').textContent = i + 1;
+    d.querySelector('.n').textContent = (p.mark ? '♥ ' : '') + (i + 1);
     d.querySelector('.nm').textContent = p.title || text.trim().slice(0, 40) || 'Trang trống';
     d.onclick = () => { closeNav(); goTo(i); };
     tocEl.appendChild(d);
@@ -724,6 +864,21 @@ document.querySelectorAll('[data-b]').forEach(b => b.onclick = () => run('format
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#tabs button').forEach(t => t.classList.toggle('on', t === b));
   document.querySelectorAll('.ribbon').forEach(r => r.hidden = r.dataset.panel !== b.dataset.tab);
+});
+
+$('#todoBtn').onclick = () => {
+  if(!focusBody()) return;
+  const li = () => { const n = getSelection().anchorNode; return n && (n.nodeType === 1 ? n : n.parentElement).closest('li'); };
+  if(!li()) document.execCommand('insertUnorderedList');
+  const item = li();
+  if(item) item.closest('ul,ol').classList.toggle('todo');
+  activeBody.dispatchEvent(new Event('input'));
+};
+spreadEl.addEventListener('click', e => {
+  const li = e.target.closest('ul.todo li');
+  if(!li || e.clientX - li.getBoundingClientRect().left > 28) return;
+  li.classList.toggle('done');
+  li.closest('.body').dispatchEvent(new Event('input'));
 });
 
 /* ---------- hộp thoại ---------- */
@@ -988,7 +1143,9 @@ $('#dgIns').onclick = () => {
 };
 
 /* ---------- nền trang ---------- */
-const PAPERS = { lined: 'Kẻ ngang', grid: 'Ô vuông', mm: 'Ô li nhỏ', dot: 'Chấm', cornell: 'Cornell', music: 'Khuông nhạc', plain: 'Trơn' };
+const PAPERS = { 'lined-s': 'Kẻ nhỏ', lined: 'Kẻ vừa', 'lined-l': 'Kẻ lớn', 'lined-v': 'Kẻ tím', 'grid-s': 'Ô nhỏ', 'grid-sb': 'Ô đậm', grid: 'Ô vừa', 'grid-l': 'Ô lớn',
+  'dot-s': 'Chấm dày', dot: 'Chấm', mm: 'Kẻ li', plain: 'Trơn', cornell: 'Cornell', todo: 'Việc làm', planner: 'Kế hoạch', vocab: 'Từ vựng', music: 'Khuông nhạc',
+  oli: 'Vở ô li', tian: 'Luyện chữ', vert: 'Kẻ dọc', legal: 'Hai lề đỏ', iso: 'Lưới tam giác', hex: 'Tổ ong', day: 'Lịch ngày', month: 'Lịch tháng', habit: 'Thói quen', quad: 'Bốn ô', story: 'Phân cảnh', tab: 'Khuông guitar' };
 // [tên, giấy, chữ, đường kẻ, chữ phụ]
 const TINTS = {
   cream: ['Kem', '#fffdf6', '#23211d', '#cfdde0', '#8b857a'],
@@ -997,16 +1154,22 @@ const TINTS = {
   mint: ['Bạc hà', '#e8f5ec', '#1d3328', '#bcdcc8', '#638171'],
   pink: ['Hồng phấn', '#fdeef0', '#3a2128', '#ecc5cc', '#96707a'],
   blue: ['Xanh trời', '#e9f2fc', '#17283d', '#bcd4ee', '#607693'],
-  dark: ['Đen', '#26292e', '#ece9e2', '#454b54', '#9a978f']
+  dark: ['Đen', '#26292e', '#ece9e2', '#454b54', '#9a978f'],
+  lemon: ['Vàng chanh', '#fff8c9', '#37300f', '#e3d58a', '#877b40'],
+  peach: ['Cam đào', '#ffe8d6', '#40251a', '#efc3a4', '#93705c'],
+  lilac: ['Tím oải hương', '#f0ebfc', '#2a2145', '#d0c4ee', '#726799'],
+  sage: ['Rêu nhạt', '#e3e9d8', '#232b1c', '#bfcbaa', '#66734f'],
+  navy: ['Bản vẽ xanh', '#1f3b5c', '#eaf2fb', '#4a6a8f', '#9db6d2'],
+  chalk: ['Bảng phấn', '#2c4a3b', '#eef5ee', '#56776a', '#a3bfb2']
 };
 const paperOf = p => PAPERS.hasOwnProperty(p.paper) ? p.paper : PAPERS.hasOwnProperty(book.paper) ? book.paper : 'lined';
 const tintOf = p => TINTS.hasOwnProperty(p.tint) ? p.tint : TINTS.hasOwnProperty(book.tint) ? book.tint : 'cream';
 function applyPaper(sheet, p){
   const [, paper, ink, rule, muted] = TINTS[tintOf(p)];
-  sheet.className = sheet.className.replace(/\s*paper-\w+/g, '') || 'sheet';
+  sheet.className = sheet.className.replace(/\s*paper-(?!dark)[\w-]+/g, '') || 'sheet';
   if(!sheet.classList.contains('sheet')) sheet.classList.add('sheet');
   sheet.classList.add('paper-' + paperOf(p));
-  sheet.classList.toggle('paper-dark', tintOf(p) === 'dark');
+  sheet.classList.toggle('paper-dark', ['dark', 'navy', 'chalk'].includes(tintOf(p)));
   Object.entries({ paper, ink, rule, muted }).forEach(([k, v]) => sheet.style.setProperty('--' + k, v));
   sheet.style.color = ink;
 }
@@ -1238,13 +1401,12 @@ $('#cDel').onclick = () => {
 };
 
 /* ---------- xuất, nhập, in ---------- */
-$('#expBtn').onclick = () => {
-  const blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'so-tay-' + new Date().toISOString().slice(0, 10) + '.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+$('#expBtn').onclick = async () => {
+  let audio = {};
+  try{ audio = await VOICE.pack(state.books); }
+  catch(e){ if(!confirm('Không đọc được các bản ghi âm. Vẫn xuất bản sao không có ghi âm?')) return; }
+  download(new Blob([JSON.stringify({ ...state, audio }, null, 1)], { type: 'application/json' }),
+    'so-tay-' + new Date().toISOString().slice(0, 10) + '.json');
 };
 $('#impBtn').onclick = () => $('#impFile').click();
 $('#impFile').onchange = async e => {
@@ -1265,7 +1427,9 @@ $('#impFile').onchange = async e => {
         pages.forEach(p => { if(!ids.has(p.id)){ have.pages.push(p); added++; } });
       }
     });
-    persist(); renderShelf(); toast('Đã nhập ' + added + ' trang');
+    persist(); renderShelf();
+    try{ await VOICE.unpack(s.audio); toast('Đã nhập ' + added + ' trang'); }
+    catch(e){ toast('Đã nhập ' + added + ' trang, nhưng chưa khôi phục được ghi âm'); }
   }catch(err){ alert('File không hợp lệ.'); }
 };
 // In cả cuốn sổ, mỗi trang sổ bắt đầu một trang giấy
@@ -1278,6 +1442,10 @@ window.addEventListener('beforeprint', () => {
     s.querySelector('.sh-head').textContent = fmtDate(p.created);
     s.querySelector('h2').textContent = p.title;
     s.querySelector('.body').innerHTML = p.html;
+    const meta = JOURNAL.line(p);
+    if(meta){ const m = document.createElement('div'); m.className = 'printmeta'; m.textContent = meta; s.querySelector('h2').after(m); }
+    const ink = INK.print(p);
+    if(ink) s.appendChild(ink);
     area.appendChild(s);
   }));
 });
@@ -1292,5 +1460,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
+<script src="ink.js"></script>
+<script src="voice.js"></script>
+<script src="journal.js"></script>
+<script src="lock.js"></script>
 </body>
 </html>
